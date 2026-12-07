@@ -58,6 +58,8 @@
 
             #login-screen,
             #app-shell,
+            #student-shell,
+            #ebook-reader-modal,
             #modal-backdrop,
             #toast-container {
                 display: none !important;
@@ -308,8 +310,6 @@
                         <span>Masuk Sebagai Admin</span>
                     </button>
                 </form>
-
-
             </div>
         </div>
     </div>
@@ -544,7 +544,7 @@
     <!-- ==================== SHELL UTAMA APLIKASI ==================== -->
     <div id="app-shell" class="hidden flex-1 flex flex-col">
 
-        <!-- 2. HEADER & INDIKATOR STATUS PENCADANGAN -->
+        <!-- 2. HEADER & INDIKATOR STATUS PENCADANGAN + GOOGLE SHEETS -->
         <header class="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 text-white shadow-lg sticky top-0 z-30">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
                 <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
@@ -560,7 +560,11 @@
                                 <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">SIMPUSAKA</h1>
                                 <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
                                     <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                    <span id="sync-status-text">Tersimpan & Tercadangkan</span>
+                                    <span id="sync-status-text">Tersimpan Lokal</span>
+                                </span>
+                                <span id="cloud-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                    <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                                    <span id="cloud-sync-text">Cloud: Belum Terhubung</span>
                                 </span>
                             </div>
                             <p id="header-inst-sub" class="text-xs text-emerald-100/90 truncate">Sistem Manajemen Perpustakaan SMA Negeri 2 Kampar</p>
@@ -593,7 +597,7 @@
                 </div>
             </div>
 
-            <!-- NAVIGASI 5 TAB UTAMA -->
+            <!-- NAVIGASI 6 TAB UTAMA -->
             <nav class="bg-slate-900 border-t border-emerald-950">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex overflow-x-auto no-scrollbar gap-1.5 py-2" id="main-tabs">
@@ -617,7 +621,7 @@
                             <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                             <span>Portal Siswa & Tugas</span>
                         </button>
-                                                <button onclick="switchTab('settings')" data-tab="settings" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <button onclick="switchTab('settings')" data-tab="settings" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             <span>Identitas & Akun Admin</span>
                         </button>
@@ -664,10 +668,10 @@
                     <div class="space-y-1">
                         <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">Siap Operasional</span>
                         <h2 class="text-base sm:text-lg font-bold">Selamat Datang di SIMPUSAKA SMA Negeri 2 Kampar!</h2>
-                        <p class="text-xs text-emerald-100/80 max-w-2xl">Database saat ini bersih (0 data). Silakan unggah logo & tanda tangan Kepala Perpustakaan, lalu mulai mengimpor atau menambahkan koleksi buku dan anggota.</p>
+                        <p class="text-xs text-emerald-100/80 max-w-2xl">Database saat ini bersih (0 data). Silakan unggah logo & tanda tangan Kepala Perpustakaan, atur URL Google Apps Script, lalu mulai mengimpor atau menambahkan koleksi buku dan anggota.</p>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
-                        <button onclick="switchTab('settings')" class="px-3.5 py-2 rounded-xl bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-bold transition">1. Atur Logo & Akun</button>
+                        <button onclick="switchTab('portal')" class="px-3.5 py-2 rounded-xl bg-sky-500 text-white hover:bg-sky-400 text-xs font-bold transition">1. Hubungkan Cloud</button>
                         <button onclick="switchTab('books')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">2. Input / Impor Buku</button>
                         <button onclick="switchTab('members')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">3. Input Anggota</button>
                     </div>
@@ -822,7 +826,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 id="book-form-title" class="text-base font-bold text-slate-800">Tambah Koleksi Buku Baru</h2>
-                            <p class="text-xs text-slate-500">Kode Eksemplar bersifat unik dan otomatis menghasilkan Barcode Code-128 tajam saat dicetak.</p>
+                            <p class="text-xs text-slate-500">Kode Eksemplar bersifat unik dan otomatis tersinkron ke Google Sheets jika Cloud terhubung.</p>
                         </div>
                         <button type="button" id="cancel-edit-book-btn" onclick="resetBookForm()" class="hidden text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-1.5 rounded-lg bg-slate-100">Batal Edit</button>
                     </div>
@@ -956,7 +960,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 id="member-form-title" class="text-base font-bold text-slate-800">Tambah Anggota Perpustakaan</h2>
-                            <p class="text-xs text-slate-500">ID Anggota / NISN akan dicetak dalam format Barcode Code-128 pada kartu anggota ukuran presisi ATM (85.6 mm × 53.98 mm).</p>
+                            <p class="text-xs text-slate-500">Data anggota yang disimpan langsung disinkronkan secara otomatis ke Google Sheets (jika URL GAS terhubung).</p>
                         </div>
                         <button type="button" id="cancel-edit-member-btn" onclick="resetMemberForm()" class="hidden text-xs font-semibold text-slate-600 hover:text-slate-800 px-3 py-1.5 rounded-lg bg-slate-100">Batal Edit</button>
                     </div>
@@ -1140,14 +1144,14 @@
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div>
                             <h2 class="text-base font-bold text-slate-800">Jembatan Cloud Portal Siswa (Google Sheets & Apps Script)</h2>
-                            <p class="text-xs text-slate-500">Hubungkan dengan Web App Google Apps Script agar siswa bisa mengakses e-book & mengirim tugas dari HP saat libur sekolah.</p>
+                            <p class="text-xs text-slate-500">Setelah URL Web App GAS disimpan, setiap penambahan/perubahan anggota, buku & tugas akan <strong>otomatis dikirim ke Google Sheets</strong>.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="pushPortalDataToCloud()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-xs">
-                                Publikasikan ke Portal Siswa
+                            <button type="button" onclick="pushPortalDataToCloud(true)" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-xs">
+                                Publikasikan Semua ke Google Sheets
                             </button>
                             <button type="button" onclick="pullSubmissionsFromCloud()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-xs">
-                                Tarik Tugas Siswa dari Cloud
+                                Tarik Data & Tugas dari Cloud
                             </button>
                         </div>
                     </div>
@@ -1164,7 +1168,7 @@
                     </div>
                     <div>
                         <button type="button" onclick="savePortalCloudSettings()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-                            Simpan Pengaturan Portal Siswa
+                            Simpan Pengaturan & Sinkronkan Sekarang
                         </button>
                     </div>
                 </div>
@@ -1375,7 +1379,7 @@
         <footer class="bg-white border-t border-slate-200 py-4 mt-8">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
                 <div><strong>SIMPUSAKA</strong> — Sistem Manajemen Perpustakaan SMA Negeri 2 Kampar</div>
-                <div>Gunakan <strong>Unduh Aplikasi (.HTML)</strong> setelah mengunggah logo atau menambah data agar ikut terbawa ke perangkat lain.</div>
+                <div>Auto-Sync aktif ke Google Sheets apabila URL Web App GAS telah tersimpan.</div>
             </div>
         </footer>
     </div>
@@ -1564,6 +1568,7 @@
         let currentMemberPhotoBase64 = '';
         let scannerMode = 'loan';
         let lockedScannerMemberId = null;
+        let autoSyncDebounceTimer = null;
 
         // ==================== GENERATOR BARCODE CODE-128B MURNI OFFLINE ====================
         const CODE128_PATTERNS = [
@@ -1682,7 +1687,7 @@
                 if (savedStu) {
                     try {
                         const parsed = JSON.parse(savedStu);
-                        const member = db.members.find(m => m.code === parsed.code);
+                        const member = db.members.find(m => String(m.code) === String(parsed.code));
                         if (member) {
                             unlockStudentPortal(member);
                             return;
@@ -1766,6 +1771,59 @@
             }
         }
 
+        // ==================== STATUS CLOUD & AUTO-SYNC KE GOOGLE SHEETS ====================
+        function setCloudBadgeState(state, customText) {
+            const badge = document.getElementById('cloud-sync-badge');
+            const dot = document.getElementById('cloud-sync-dot');
+            const text = document.getElementById('cloud-sync-text');
+            if (!badge || !dot || !text) return;
+
+            if (!db.settings.gasUrl) {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
+                dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+                text.textContent = 'Cloud: Belum Diatur';
+                return;
+            }
+
+            if (state === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40 animate-pulse';
+                dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+                text.textContent = customText || 'Cloud: Menyimpan...';
+            } else if (state === 'error') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40';
+                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+                text.textContent = customText || 'Cloud: Gagal Sinkron';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30';
+                dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+                text.textContent = customText || ('Cloud: Tersinkron • ' + getCurrentTimeHHMM());
+            }
+        }
+
+        function scheduleAutoSyncToCloud(delayMs = 500) {
+            if (!db.settings.gasUrl) return;
+            if (autoSyncDebounceTimer) clearTimeout(autoSyncDebounceTimer);
+            setCloudBadgeState('syncing', 'Cloud: Menyinkronkan...');
+            autoSyncDebounceTimer = setTimeout(() => {
+                pushPortalDataToCloud(false);
+            }, delayMs);
+        }
+
+        async function postToGasEndpoint(url, payloadObj) {
+            // Menggunakan text/plain agar terhindar dari CORS preflight (OPTIONS) namun tetap menerima JSON response dari GAS
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payloadObj)
+            });
+            const rawText = await response.text();
+            try {
+                return JSON.parse(rawText);
+            } catch (e) {
+                return { ok: response.ok, raw: rawText };
+            }
+        }
+
         // ==================== INDIKATOR STATUS PENCADANGAN REAL-TIME ====================
         function updateSyncStatusBadge() {
             const badge = document.getElementById('sync-status-badge');
@@ -1774,16 +1832,16 @@
             const htmlBtn = document.getElementById('btn-export-html');
 
             if (db.hasUnexportedChanges) {
-                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/50 animate-pulse';
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/50';
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = 'Perubahan belum diunduh';
+                text.textContent = 'Backup lokal belum diunduh';
                 if (htmlBtn) htmlBtn.classList.add('ring-2', 'ring-amber-300');
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
                 text.textContent = db.lastBackupTime
-                    ? 'Tersimpan & Tercadangkan • ' + db.lastBackupTime
-                    : 'Tersimpan & Tercadangkan';
+                    ? 'Tercadangkan • ' + db.lastBackupTime
+                    : 'Tersimpan Lokal';
                 if (htmlBtn) htmlBtn.classList.remove('ring-2', 'ring-amber-300');
             }
         }
@@ -1791,6 +1849,9 @@
         function updateHeaderDisplay() {
             document.getElementById('header-inst-sub').textContent = 'Sistem Manajemen ' + (db.settings.libName || 'Perpustakaan SMA Negeri 2 Kampar') + ' • NPSN: ' + (db.settings.npsn || '10400348');
             updateSyncStatusBadge();
+            if (!db.settings.gasUrl) {
+                setCloudBadgeState('none');
+            }
 
             const logoWrap = document.getElementById('header-logo-wrap');
             if (db.settings.logo) {
@@ -1859,11 +1920,17 @@
             }
         }
 
-        function unlockApplication() {
+        async function unlockApplication() {
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
             renderAll();
             setTimeout(focusScannerInput, 120);
+
+            // Jika Cloud terhubung, tarik pembaruan anggota/buku dari Google Sheets agar tidak tertimpa
+            if (db.settings.gasUrl) {
+                setCloudBadgeState('syncing', 'Cloud: Memuat data...');
+                await pullSubmissionsFromCloud(true);
+            }
         }
 
         function lockApplication() {
@@ -1899,24 +1966,24 @@
 
             if (db.settings.gasUrl) {
                 try {
-                    await fetch(db.settings.gasUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            action: 'updateAdminAuth',
-                            auth: {
-                                username: db.auth.username,
-                                passwordHash: db.auth.passwordHash
-                            }
-                        })
+                    const res = await postToGasEndpoint(db.settings.gasUrl, {
+                        action: 'updateAdminAuth',
+                        auth: {
+                            username: db.auth.username,
+                            passwordHash: db.auth.passwordHash
+                        }
                     });
-                    showToast('Username & Password Admin berhasil diperbarui dan disinkronkan ke Google Sheets!', 'success');
-                    return;
-                } catch (e) {}
+                    if (res && res.ok) {
+                        setCloudBadgeState('ok', 'Cloud: Akun Tersimpan');
+                        showToast('Username & Password Admin berhasil diperbarui dan disinkronkan ke Google Sheets!', 'success');
+                        return;
+                    }
+                } catch (e) {
+                    setCloudBadgeState('error');
+                }
             }
 
-            showToast('Username & Password Admin berhasil diperbarui (terenkripsi SHA-256)!', 'success');
+            showToast('Username & Password Admin berhasil diperbarui!', 'success');
         }
 
         // ==================== EKSPOR BACKUP (.JSON), PULIHKAN (.JSON), & UNDUH APLIKASI (.HTML) ====================
@@ -1971,6 +2038,7 @@
                             selectedMemberIds.clear();
                             resetScannerSession();
                             saveDB(true, false);
+                            scheduleAutoSyncToCloud(300);
                             showToast('Database & pengaturan SIMPUSAKA berhasil dipulihkan!', 'success');
                         }
                     );
@@ -1994,7 +2062,6 @@
                 embeddedScript.textContent = window._simpusakaSeal(JSON.stringify(db));
             }
 
-            // Pastikan salinan file HTML portabel dimulai dalam keadaan terkunci (Login Screen)
             const loginClone = docClone.querySelector('#login-screen');
             const appClone = docClone.querySelector('#app-shell');
             const printAreaClone = docClone.querySelector('#print-area');
@@ -2096,9 +2163,10 @@
 
         function formatDateID(isoDate) {
             if (!isoDate) return '-';
-            const parts = isoDate.split('-');
+            const parts = String(isoDate).split('-');
+            if (parts.length < 3) return isoDate;
             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            return parseInt(parts[2], 10) + ' ' + months[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+            return parseInt(parts[2], 10) + ' ' + (months[parseInt(parts[1], 10) - 1] || '') + ' ' + parts[0];
         }
 
         function formatRupiah(num) {
@@ -2277,7 +2345,7 @@
             const lowerCode = code.toLowerCase();
 
             if (!lockedScannerMemberId) {
-                const member = db.members.find(m => m.code.toLowerCase() === lowerCode);
+                const member = db.members.find(m => String(m.code).toLowerCase() === lowerCode);
                 if (!member) {
                     playBeep('error');
                     setScannerFeedback('ID / Barcode Anggota "' + code + '" tidak terdaftar!', 'error');
@@ -2298,7 +2366,7 @@
                 return;
             }
 
-            const anotherMember = db.members.find(m => m.code.toLowerCase() === lowerCode);
+            const anotherMember = db.members.find(m => String(m.code).toLowerCase() === lowerCode);
             if (anotherMember) {
                 lockedScannerMemberId = anotherMember.id;
                 playBeep('success');
@@ -2308,8 +2376,8 @@
             }
 
             const book = db.books.find(b =>
-                b.code.toLowerCase() === lowerCode ||
-                (b.isbn && b.isbn.toLowerCase() === lowerCode)
+                String(b.code).toLowerCase() === lowerCode ||
+                (b.isbn && String(b.isbn).toLowerCase() === lowerCode)
             );
 
             if (!book) {
@@ -2355,6 +2423,7 @@
 
             playBeep('success');
             saveDB(true, true);
+            scheduleAutoSyncToCloud(800);
             setScannerFeedback('BERHASIL PINJAM: "' + book.title + '" → ' + member.name + ' (Jatuh tempo ' + formatDateID(dueDate) + '). Scan buku lain atau tekan ESC.', 'success');
             focusScannerInput();
         }
@@ -2362,8 +2431,8 @@
         function processFastReturnScan(code) {
             const lowerCode = code.toLowerCase();
             const book = db.books.find(b =>
-                b.code.toLowerCase() === lowerCode ||
-                (b.isbn && b.isbn.toLowerCase() === lowerCode)
+                String(b.code).toLowerCase() === lowerCode ||
+                (b.isbn && String(b.isbn).toLowerCase() === lowerCode)
             );
 
             if (!book) {
@@ -2390,7 +2459,7 @@
 
             const memberSelect = document.getElementById('loan-member-select');
             const filteredMembers = db.members.filter(m =>
-                m.name.toLowerCase().includes(mFilter) || m.code.toLowerCase().includes(mFilter)
+                String(m.name).toLowerCase().includes(mFilter) || String(m.code).toLowerCase().includes(mFilter)
             );
             memberSelect.innerHTML = '<option value="">-- Pilih Anggota (' + filteredMembers.length + ') --</option>' +
                 filteredMembers.map(m => '<option value="' + m.id + '">' + escapeHTML(m.code) + ' — ' + escapeHTML(m.name) + ' (' + escapeHTML(m.unit) + ')</option>').join('');
@@ -2398,7 +2467,7 @@
             const bookSelect = document.getElementById('loan-book-select');
             const availableBooks = db.books.filter(b =>
                 Number(b.stock) > 0 &&
-                (b.title.toLowerCase().includes(bFilter) || b.code.toLowerCase().includes(bFilter))
+                (String(b.title).toLowerCase().includes(bFilter) || String(b.code).toLowerCase().includes(bFilter))
             );
             bookSelect.innerHTML = '<option value="">-- Pilih Buku Tersedia (' + availableBooks.length + ') --</option>' +
                 availableBooks.map(b => '<option value="' + b.id + '">[' + escapeHTML(b.code) + '] ' + escapeHTML(b.title) + ' (Stok: ' + b.stock + ')</option>').join('');
@@ -2456,6 +2525,7 @@
             document.getElementById('loan-member-filter').value = '';
             document.getElementById('loan-book-filter').value = '';
             saveDB(true, true);
+            scheduleAutoSyncToCloud(500);
             showToast('Peminjaman "' + book.title + '" oleh ' + member.name + ' berhasil dicatat.', 'success');
         }
 
@@ -2484,6 +2554,7 @@
             }
 
             saveDB(true, true);
+            scheduleAutoSyncToCloud(500);
             const msg = fine > 0
                 ? 'DIKEMBALIKAN: "' + loan.bookTitleSnapshot + '" (' + loan.memberNameSnapshot + ') • Terlambat ' + lateDays + ' hari (Denda: ' + formatRupiah(fine) + ').'
                 : 'DIKEMBALIKAN: "' + loan.bookTitleSnapshot + '" oleh ' + loan.memberNameSnapshot + ' tepat waktu.';
@@ -2511,10 +2582,10 @@
 
             const activeLoans = db.loans.filter(l =>
                 l.status === 'borrowed' &&
-                (l.memberNameSnapshot.toLowerCase().includes(query) ||
-                 l.memberCodeSnapshot.toLowerCase().includes(query) ||
-                 l.bookTitleSnapshot.toLowerCase().includes(query) ||
-                 l.bookCodeSnapshot.toLowerCase().includes(query))
+                (String(l.memberNameSnapshot).toLowerCase().includes(query) ||
+                 String(l.memberCodeSnapshot).toLowerCase().includes(query) ||
+                 String(l.bookTitleSnapshot).toLowerCase().includes(query) ||
+                 String(l.bookCodeSnapshot).toLowerCase().includes(query))
             );
 
             if (activeLoans.length === 0) {
@@ -2549,7 +2620,7 @@
             const id = document.getElementById('book-id').value;
             const code = document.getElementById('book-code').value.trim();
 
-            const duplicate = db.books.find(b => b.code.toLowerCase() === code.toLowerCase() && b.id !== id);
+            const duplicate = db.books.find(b => String(b.code).toLowerCase() === code.toLowerCase() && b.id !== id);
             if (duplicate) {
                 showToast('Kode Eksemplar "' + code + '" sudah terdaftar pada buku "' + duplicate.title + '"!', 'error');
                 return;
@@ -2586,6 +2657,7 @@
 
             resetBookForm();
             saveDB(true, true);
+            scheduleAutoSyncToCloud(400);
         }
 
         function editBook(id) {
@@ -2628,6 +2700,7 @@
                 db.books = db.books.filter(b => b.id !== id);
                 selectedBookIds.delete(id);
                 saveDB(true, true);
+                scheduleAutoSyncToCloud(400);
                 showToast('Buku berhasil dihapus.', 'success');
             });
         }
@@ -2638,11 +2711,11 @@
             const tbody = document.getElementById('books-table-body');
 
             const filtered = db.books.filter(b => {
-                const matchSearch = b.title.toLowerCase().includes(search) ||
-                    b.author.toLowerCase().includes(search) ||
-                    b.code.toLowerCase().includes(search) ||
-                    (b.ddc || '').toLowerCase().includes(search) ||
-                    (b.isbn || '').toLowerCase().includes(search);
+                const matchSearch = String(b.title).toLowerCase().includes(search) ||
+                    String(b.author).toLowerCase().includes(search) ||
+                    String(b.code).toLowerCase().includes(search) ||
+                    String(b.ddc || '').toLowerCase().includes(search) ||
+                    String(b.isbn || '').toLowerCase().includes(search);
                 const matchStatus = !statusFilter ||
                     (statusFilter === 'available' && Number(b.stock) > 0) ||
                     (statusFilter === 'empty' && Number(b.stock) <= 0);
@@ -2742,12 +2815,12 @@
             });
         }
 
-        function saveMember(event) {
+        async function saveMember(event) {
             event.preventDefault();
             const internalId = document.getElementById('member-internal-id').value;
             const code = document.getElementById('member-code').value.trim();
 
-            const duplicate = db.members.find(m => m.code.toLowerCase() === code.toLowerCase() && m.id !== internalId);
+            const duplicate = db.members.find(m => String(m.code).toLowerCase() === code.toLowerCase() && m.id !== internalId);
             if (duplicate) {
                 showToast('ID Anggota / NISN "' + code + '" sudah terdaftar atas nama ' + duplicate.name + '!', 'error');
                 return;
@@ -2757,26 +2830,58 @@
 
             const memberData = {
                 id: internalId || generateUID(),
-                code,
+                code: String(code),
                 name: document.getElementById('member-name').value.trim(),
                 unit: document.getElementById('member-unit').value.trim(),
                 gender: document.getElementById('member-gender').value,
                 phone: document.getElementById('member-phone').value.trim(),
                 validUntil: document.getElementById('member-valid-until').value,
+                pinHash: existing ? (existing.pinHash || '') : '',
                 photo: currentMemberPhotoBase64 || (existing ? existing.photo : '')
             };
 
             if (internalId) {
                 const idx = db.members.findIndex(m => m.id === internalId);
                 if (idx !== -1) db.members[idx] = memberData;
-                showToast('Data anggota berhasil diperbarui.', 'success');
             } else {
                 db.members.unshift(memberData);
-                showToast('Anggota baru berhasil didaftarkan.', 'success');
             }
 
             resetMemberForm();
             saveDB(true, true);
+
+            // Langsung sinkronkan anggota ini ke Google Sheets secara real-time
+            if (db.settings.gasUrl) {
+                setCloudBadgeState('syncing', 'Cloud: Menyimpan anggota...');
+                try {
+                    const res = await postToGasEndpoint(db.settings.gasUrl, {
+                        action: 'upsertMember',
+                        member: {
+                            id: memberData.id,
+                            code: memberData.code,
+                            name: memberData.name,
+                            unit: memberData.unit,
+                            gender: memberData.gender,
+                            phone: memberData.phone,
+                            validUntil: memberData.validUntil,
+                            pinHash: memberData.pinHash || ''
+                        }
+                    });
+                    if (res && res.ok) {
+                        setCloudBadgeState('ok', 'Cloud: Anggota Tersimpan • ' + getCurrentTimeHHMM());
+                        showToast('Data anggota "' + memberData.name + '" berhasil tersimpan di Google Sheets!', 'success');
+                        return;
+                    } else {
+                        throw new Error('Respon GAS tidak valid');
+                    }
+                } catch (err) {
+                    setCloudBadgeState('error', 'Cloud: Gagal Kirim');
+                    showToast('Tersimpan di browser lokal, namun gagal mengirim ke Google Sheets. Periksa URL GAS.', 'error');
+                    return;
+                }
+            }
+
+            showToast(internalId ? 'Data anggota berhasil diperbarui (Lokal).' : 'Anggota baru berhasil disimpan (Lokal). Hubungkan URL GAS agar masuk ke Google Sheets.', 'success');
         }
 
         function editMember(id) {
@@ -2820,11 +2925,25 @@
         function deleteMember(id) {
             const member = db.members.find(m => m.id === id);
             if (!member) return;
-            openModal('Hapus Anggota', 'Yakin ingin menghapus anggota "' + member.name + '" (' + member.code + ')?', () => {
+            openModal('Hapus Anggota', 'Yakin ingin menghapus anggota "' + member.name + '" (' + member.code + ')?', async () => {
                 db.members = db.members.filter(m => m.id !== id);
                 selectedMemberIds.delete(id);
                 if (lockedScannerMemberId === id) lockedScannerMemberId = null;
                 saveDB(true, true);
+
+                if (db.settings.gasUrl) {
+                    setCloudBadgeState('syncing', 'Cloud: Menghapus...');
+                    try {
+                        await postToGasEndpoint(db.settings.gasUrl, {
+                            action: 'deleteMember',
+                            id: member.id,
+                            code: member.code
+                        });
+                        setCloudBadgeState('ok', 'Cloud: Tersinkron • ' + getCurrentTimeHHMM());
+                    } catch (e) {
+                        setCloudBadgeState('error');
+                    }
+                }
                 showToast('Data anggota telah dihapus.', 'success');
             });
         }
@@ -2834,9 +2953,9 @@
             const tbody = document.getElementById('members-table-body');
 
             const filtered = db.members.filter(m =>
-                m.name.toLowerCase().includes(search) ||
-                m.code.toLowerCase().includes(search) ||
-                m.unit.toLowerCase().includes(search)
+                String(m.name).toLowerCase().includes(search) ||
+                String(m.code).toLowerCase().includes(search) ||
+                String(m.unit).toLowerCase().includes(search)
             );
 
             if (filtered.length === 0) {
@@ -2849,7 +2968,7 @@
                 const isExpired = member.validUntil && member.validUntil < today;
                 const avatar = member.photo
                     ? '<img src="' + member.photo + '" class="w-9 h-10 rounded-lg object-cover border border-slate-200">'
-                    : '<div class="w-9 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">' + escapeHTML(member.name.charAt(0).toUpperCase()) + '</div>';
+                    : '<div class="w-9 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">' + escapeHTML(String(member.name || 'A').charAt(0).toUpperCase()) + '</div>';
 
                 return '<tr class="hover:bg-slate-50">' +
                     '<td class="py-3 px-3"><input type="checkbox" ' + (selectedMemberIds.has(member.id) ? 'checked' : '') + ' onchange="toggleMemberSelection(\\'' + member.id + '\\', this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"></td>' +
@@ -3117,7 +3236,7 @@
             if (db.settings.signature) {
                 sigPrev.src = db.settings.signature;
                 sigPrev.classList.remove('hidden');
-                btnRemoveSig.classList.remove('hidden');
+                btnRemoveSig.classList.add('hidden');
             } else {
                 sigPrev.classList.add('hidden');
                 btnRemoveSig.classList.add('hidden');
@@ -3155,6 +3274,7 @@
 
             updateCalculatedDueDate();
             saveDB(true, true);
+            scheduleAutoSyncToCloud(400);
             showToast('Identitas sekolah & aturan perpustakaan berhasil disimpan!', 'success');
         }
 
@@ -3175,7 +3295,7 @@
                     selectedMemberIds.clear();
                     resetScannerSession();
                     saveDB(true, true);
-                    showToast('Database telah dikosongkan.', 'success');
+                    showToast('Database lokal telah dikosongkan.', 'success');
                 },
                 true
             );
@@ -3192,38 +3312,24 @@
             URL.revokeObjectURL(url);
         }
 
-        function escapeCSVField(val) {
-            const str = String(val ?? '');
-            if (str.includes(',') || str.includes('"') || str.includes('\\n')) {
-                return '"' + str.replace(/"/g, '""') + '"';
-            }
-            return str;
-        }
-
         function parseCSVLine(line) {
             const result = [];
             let current = '';
             let inQuotes = false;
             for (let i = 0; i < line.length; i++) {
-                const char = line[i];
-                if (inQuotes) {
-                    if (char === '"' && line[i + 1] === '"') {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
                         current += '"';
                         i++;
-                    } else if (char === '"') {
-                        inQuotes = false;
                     } else {
-                        current += char;
+                        inQuotes = !inQuotes;
                     }
+                } else if ((ch === ',' || ch === ';') && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
                 } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === ',' || char === ';') {
-                        result.push(current.trim());
-                        current = '';
-                    } else {
-                        current += char;
-                    }
+                    current += ch;
                 }
             }
             result.push(current.trim());
@@ -3231,23 +3337,19 @@
         }
 
         function downloadBookCSVTemplate() {
-            const header = 'Kode Eksemplar,ISBN,No Panggil DDC,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Lokasi Rak,Jumlah Total,Jumlah Tersedia\\n';
-            const example = 'B0001,978-602-0000-00-1,813,Contoh Judul Buku,Nama Pengarang,Nama Penerbit,2025,Rak A-1,2,2';
-            downloadCSVFile('Template_Buku_SIMPUSAKA_SMAN2Kampar.csv', header + example);
+            const csv = 'Kode Eksemplar,ISBN,No DDC,Lokasi Rak,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Jumlah Eksemplar Total,Eksemplar Tersedia\\n' +
+                        '"B0001","978-602-03-1234-5","813","Rak A-1","Laskar Pelangi","Andrea Hirata","Bentang Pustaka","2005","3","3"\\n' +
+                        '"B0002","978-979-22-5678-9","510","Rak B-2","Matematika SMA Kelas XI","Kemendikbud","Pusat Perbukuan","2022","10","10"';
+            downloadCSVFile('template-buku-simpusaka.csv', csv);
         }
 
         function exportBooksCSV() {
-            if (db.books.length === 0) {
-                showToast('Belum ada data buku untuk diekspor.', 'error');
-                return;
-            }
-            const rows = [['Kode Eksemplar', 'ISBN', 'No Panggil DDC', 'Judul Buku', 'Pengarang', 'Penerbit', 'Tahun Terbit', 'Lokasi Rak', 'Jumlah Total', 'Jumlah Tersedia']];
-            db.books.forEach(b => {
-                rows.push([b.code, b.isbn, b.ddc, b.title, b.author, b.publisher, b.year, b.shelf, b.totalStock || b.stock, b.stock]);
-            });
-            const csv = rows.map(r => r.map(escapeCSVField).join(',')).join('\\n');
-            downloadCSVFile('Katalog_Buku_SMAN2Kampar_' + getTodayISO() + '.csv', csv);
-            showToast('Katalog buku berhasil diekspor ke CSV.', 'success');
+            const header = 'Kode Eksemplar,ISBN,No DDC,Lokasi Rak,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Jumlah Eksemplar Total,Eksemplar Tersedia';
+            const rows = db.books.map(b =>
+                [b.code, b.isbn, b.ddc, b.shelf, b.title, b.author, b.publisher, b.year, b.totalStock || b.stock, b.stock]
+                    .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
+            );
+            downloadCSVFile('katalog-buku-simpusaka-' + getTodayISO() + '.csv', header + '\\n' + rows.join('\\n'));
         }
 
         function importBooksCSV(event) {
@@ -3256,60 +3358,57 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 const lines = e.target.result.split(/\\r?\\n/).filter(l => l.trim() !== '');
-                if (lines.length < 2) {
-                    showToast('File CSV kosong atau tidak valid.', 'error');
-                    return;
-                }
-                let count = 0;
+                let imported = 0;
                 for (let i = 1; i < lines.length; i++) {
                     const cols = parseCSVLine(lines[i]);
-                    if (cols.length >= 4 && cols[3]) {
-                        const codeVal = cols[0] || ('B' + String(Date.now()).slice(-5) + i);
-                        if (db.books.some(b => b.code.toLowerCase() === codeVal.toLowerCase())) continue;
+                    if (cols.length < 6 || !cols[0] || !cols[4]) continue;
+                    const code = cols[0];
+                    if (db.books.some(b => String(b.code).toLowerCase() === code.toLowerCase())) continue;
 
-                        const total = parseInt(cols[8], 10) || 1;
-                        const avail = parseInt(cols[9], 10) ?? total;
-                        db.books.unshift({
-                            id: generateUID(),
-                            code: codeVal,
-                            isbn: cols[1] || '',
-                            ddc: cols[2] || '000',
-                            title: cols[3],
-                            author: cols[4] || 'Anonim',
-                            publisher: cols[5] || '',
-                            year: cols[6] || '',
-                            shelf: cols[7] || '',
-                            totalStock: total,
-                            stock: avail
-                        });
-                        count++;
-                    }
+                    const total = parseInt(cols[8], 10) || 1;
+                    const avail = cols[9] !== undefined && cols[9] !== '' ? (parseInt(cols[9], 10) ?? total) : total;
+
+                    db.books.push({
+                        id: generateUID(),
+                        code,
+                        isbn: cols[1] || '',
+                        ddc: cols[2] || '000',
+                        shelf: cols[3] || '-',
+                        title: cols[4],
+                        author: cols[5] || 'Anonim',
+                        publisher: cols[6] || '-',
+                        year: cols[7] || '',
+                        bookType: 'Fisik',
+                        category: '',
+                        ebookUrl: '',
+                        totalStock: Math.max(total, avail),
+                        stock: avail
+                    });
+                    imported++;
                 }
                 event.target.value = '';
                 saveDB(true, true);
-                showToast('Berhasil mengimpor ' + count + ' judul buku baru dari CSV!', 'success');
+                if (imported > 0) scheduleAutoSyncToCloud(400);
+                showToast('Berhasil mengimpor ' + imported + ' koleksi buku baru.', 'success');
             };
             reader.readAsText(file);
         }
 
         function downloadMemberCSVTemplate() {
-            const header = 'ID Anggota atau NISN,Nama Lengkap,Kelas atau Jabatan,Jenis Kelamin,No HP,Masa Berlaku (YYYY-MM-DD)\\n';
-            const example = '0081234567,Nama Siswa Contoh,X.1,Laki-laki,08123456789,' + addDaysISO(getTodayISO(), 1095);
-            downloadCSVFile('Template_Anggota_SIMPUSAKA_SMAN2Kampar.csv', header + example);
+            const defaultValid = addDaysISO(getTodayISO(), 1095);
+            const csv = 'ID Anggota / NISN,Nama Lengkap,Kelas / Jabatan,Jenis Kelamin,No HP,Masa Berlaku (YYYY-MM-DD)\\n' +
+                        '"0081234567","Ahmad Fauzan","XI IPA 1","Laki-laki","081234567890","' + defaultValid + '"\\n' +
+                        '"0087654321","Siti Aminah","X.3","Perempuan","082345678901","' + defaultValid + '"';
+            downloadCSVFile('template-anggota-simpusaka.csv', csv);
         }
 
         function exportMembersCSV() {
-            if (db.members.length === 0) {
-                showToast('Belum ada data anggota untuk diekspor.', 'error');
-                return;
-            }
-            const rows = [['ID Anggota / NISN', 'Nama Lengkap', 'Kelas / Jabatan', 'Jenis Kelamin', 'No HP', 'Masa Berlaku']];
-            db.members.forEach(m => {
-                rows.push([m.code, m.name, m.unit, m.gender || '-', m.phone, m.validUntil]);
-            });
-            const csv = rows.map(r => r.map(escapeCSVField).join(',')).join('\\n');
-            downloadCSVFile('Data_Anggota_SMAN2Kampar_' + getTodayISO() + '.csv', csv);
-            showToast('Data anggota berhasil diekspor ke CSV.', 'success');
+            const header = 'ID Anggota / NISN,Nama Lengkap,Kelas / Jabatan,Jenis Kelamin,No HP,Masa Berlaku';
+            const rows = db.members.map(m =>
+                [m.code, m.name, m.unit, m.gender, m.phone, m.validUntil]
+                    .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
+            );
+            downloadCSVFile('anggota-simpusaka-' + getTodayISO() + '.csv', header + '\\n' + rows.join('\\n'));
         }
 
         function importMembersCSV(event) {
@@ -3318,110 +3417,91 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 const lines = e.target.result.split(/\\r?\\n/).filter(l => l.trim() !== '');
-                if (lines.length < 2) {
-                    showToast('File CSV kosong atau tidak valid.', 'error');
-                    return;
-                }
-                const defaultExpiry = addDaysISO(getTodayISO(), 1095);
-                let count = 0;
+                let imported = 0;
+                const defaultValid = addDaysISO(getTodayISO(), 1095);
                 for (let i = 1; i < lines.length; i++) {
                     const cols = parseCSVLine(lines[i]);
-                    if (cols.length >= 2 && cols[1]) {
-                        const codeVal = cols[0] || ('ANG-' + String(Date.now()).slice(-5) + i);
-                        if (db.members.some(m => m.code.toLowerCase() === codeVal.toLowerCase())) continue;
+                    if (cols.length < 3 || !cols[0] || !cols[1]) continue;
+                    const code = String(cols[0]).trim();
+                    if (db.members.some(m => String(m.code).toLowerCase() === code.toLowerCase())) continue;
 
-                        db.members.unshift({
-                            id: generateUID(),
-                            code: codeVal,
-                            name: cols[1],
-                            unit: cols[2] || 'Siswa',
-                            gender: cols[3] || 'Laki-laki',
-                            phone: cols[4] || '',
-                            validUntil: (cols[5] && /^\\d{4}-\\d{2}-\\d{2}$/.test(cols[5])) ? cols[5] : defaultExpiry,
-                            photo: ''
-                        });
-                        count++;
-                    }
+                    db.members.push({
+                        id: generateUID(),
+                        code,
+                        name: cols[1],
+                        unit: cols[2] || 'Siswa',
+                        gender: cols[3] || 'Laki-laki',
+                        phone: cols[4] || '',
+                        validUntil: cols[5] || defaultValid,
+                        pinHash: '',
+                        photo: ''
+                    });
+                    imported++;
                 }
                 event.target.value = '';
                 saveDB(true, true);
-                showToast('Berhasil mengimpor ' + count + ' data anggota baru dari CSV!', 'success');
+                if (imported > 0) scheduleAutoSyncToCloud(400);
+                showToast('Berhasil mengimpor ' + imported + ' anggota baru & menyinkronkan ke Google Sheets.', 'success');
             };
             reader.readAsText(file);
         }
 
         function exportLoansCSV() {
             const list = getFilteredReportLoans();
-            if (list.length === 0) {
-                showToast('Tidak ada data transaksi untuk diekspor.', 'error');
-                return;
-            }
             const today = getTodayISO();
-            const rows = [['ID Anggota', 'Nama Anggota', 'Kode Buku', 'Judul Buku', 'Tgl Pinjam', 'Jatuh Tempo', 'Tgl Kembali', 'Status', 'Denda (Rp)']];
-            list.forEach(l => {
-                const isReturned = l.status === 'returned';
-                const lateDays = calculateLateDays(l.dueDate, isReturned ? l.returnDate : today);
-                const fine = isReturned ? (Number(l.finePaid) || 0) : lateDays * (Number(db.settings.finePerDay) || 0);
-                rows.push([
-                    l.memberCodeSnapshot,
-                    l.memberNameSnapshot,
-                    l.bookCodeSnapshot,
-                    l.bookTitleSnapshot,
-                    l.loanDate,
-                    l.dueDate,
-                    l.returnDate || '-',
-                    isReturned ? 'Dikembalikan' : (lateDays > 0 ? 'Terlambat ' + lateDays + ' hari' : 'Dipinjam'),
-                    fine
-                ]);
+            const header = 'ID Anggota,Nama Peminjam,Kode Buku,Judul Buku,Tgl Pinjam,Jatuh Tempo,Tgl Kembali,Status,Denda (Rp)';
+            const rows = list.map(l => {
+                const isRet = l.status === 'returned';
+                const late = calculateLateDays(l.dueDate, isRet ? l.returnDate : today);
+                const fine = isRet ? (Number(l.finePaid) || 0) : late * (Number(db.settings.finePerDay) || 0);
+                const statusLabel = isRet ? 'Dikembalikan' : (late > 0 ? 'Terlambat' : 'Dipinjam');
+                return [l.memberCodeSnapshot, l.memberNameSnapshot, l.bookCodeSnapshot, l.bookTitleSnapshot, l.loanDate, l.dueDate, l.returnDate || '-', statusLabel, fine]
+                    .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',');
             });
-            const csv = rows.map(r => r.map(escapeCSVField).join(',')).join('\\n');
-            downloadCSVFile('Laporan_Sirkulasi_SMAN2Kampar_' + today + '.csv', csv);
-            showToast('Laporan sirkulasi berhasil diekspor ke CSV.', 'success');
+            downloadCSVFile('laporan-sirkulasi-simpusaka-' + getTodayISO() + '.csv', header + '\\n' + rows.join('\\n'));
         }
 
-        // ==================== KOMPRESI GAMBAR VIA CANVAS HTML5 ====================
+        // ==================== KOMPRESI GAMBAR, MODAL & TOAST ====================
         function compressImageToBase64(file, maxW, maxH, quality, callback) {
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    let width = img.width;
-                    let height = img.height;
-                    if (width > maxW || height > maxH) {
-                        const ratio = Math.min(maxW / width, maxH / height);
-                        width = Math.round(width * ratio);
-                        height = Math.round(height * ratio);
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW) {
+                        h = Math.round((h * maxW) / w);
+                        w = maxW;
+                    }
+                    if (h > maxH) {
+                        w = Math.round((w * maxH) / h);
+                        h = maxH;
                     }
                     const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
+                    canvas.width = w;
+                    canvas.height = h;
                     const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-                    callback(canvas.toDataURL(outputType, quality));
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', quality));
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        // ==================== MODAL & TOAST UI ====================
-        let pendingModalCallback = null;
-
-        function openModal(title, message, onConfirm, requireResetWord = false) {
+        let currentModalCallback = null;
+        function openModal(title, message, onConfirm, showResetInput = false) {
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-message').textContent = message;
-            const extraWrap = document.getElementById('modal-extra-input-wrap');
-            const confirmInput = document.getElementById('modal-confirm-input');
-
-            if (requireResetWord) {
-                extraWrap.classList.remove('hidden');
-                confirmInput.value = '';
+            const inputWrap = document.getElementById('modal-extra-input-wrap');
+            const inputEl = document.getElementById('modal-confirm-input');
+            if (showResetInput) {
+                inputWrap.classList.remove('hidden');
+                inputEl.value = '';
             } else {
-                extraWrap.classList.add('hidden');
+                inputWrap.classList.add('hidden');
             }
-
-            pendingModalCallback = onConfirm;
+            currentModalCallback = onConfirm;
             const backdrop = document.getElementById('modal-backdrop');
             backdrop.classList.remove('hidden');
             backdrop.classList.add('flex');
@@ -3431,36 +3511,28 @@
             const backdrop = document.getElementById('modal-backdrop');
             backdrop.classList.add('hidden');
             backdrop.classList.remove('flex');
-            pendingModalCallback = null;
+            currentModalCallback = null;
         }
 
         document.getElementById('modal-confirm-btn').addEventListener('click', () => {
-            if (pendingModalCallback) {
-                const cb = pendingModalCallback;
-                closeModal();
-                cb();
-            }
+            if (currentModalCallback) currentModalCallback();
+            closeModal();
         });
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bgClass = type === 'error'
-                ? 'bg-rose-600 text-white'
-                : 'bg-emerald-950 text-white border border-emerald-500/40';
-
-            toast.className = bgClass + ' px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300';
-            toast.innerHTML = '<span class="w-2 h-2 rounded-full ' + (type === 'error' ? 'bg-white' : 'bg-amber-300') + ' shrink-0"></span><span>' + escapeHTML(message) + '</span>';
+            const bg = type === 'error' ? 'bg-rose-600' : 'bg-emerald-950 border border-emerald-700';
+            toast.className = bg + ' text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-all duration-300';
+            toast.innerHTML = '<span>' + escapeHTML(message) + '</span>';
             container.appendChild(toast);
-
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transform = 'translateY(8px)';
                 setTimeout(() => toast.remove(), 300);
-            }, 3800);
+            }, 3400);
         }
 
-        // ==================== PORTAL SISWA, KAMERA BARCODE, E-READER & CLOUD SYNC ====================
+        // ==================== PORTAL SISWA DIGITAL, SUASANA PUSTAKA & CLOUD SYNC ====================
         function switchLoginRole(role) {
             const stuTab = document.getElementById('role-tab-student');
             const admTab = document.getElementById('role-tab-admin');
@@ -3480,42 +3552,43 @@
                 stuTab.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
                 admPanel.classList.remove('hidden');
                 stuPanel.classList.add('hidden');
-                if (badge) badge.textContent = 'Portal Administrasi Perpustakaan';
+                if (badge) badge.textContent = 'Portal Administrator Perpustakaan';
             }
         }
 
         function getDefaultStudentPin(code) {
             const clean = String(code || '').trim();
-            return clean.length >= 6 ? clean.slice(-6) : '123456';
+            if (clean.length >= 6) return clean.slice(-6);
+            return '123456';
         }
 
-        function verifyStudentPin(member, inputPin) {
-            const cleanPin = String(inputPin || '').trim();
-            if (!cleanPin) return false;
+        function verifyStudentPin(member, rawPin) {
+            const pin = String(rawPin || '').trim();
+            if (!pin) return false;
+            const inputHash = window._simpusakaDigest256(pin);
             if (member.pinHash) {
-                return window._simpusakaDigest256(cleanPin) === member.pinHash;
+                return inputHash === member.pinHash;
             }
-            return cleanPin === getDefaultStudentPin(member.code) || cleanPin === '123456';
+            return pin === getDefaultStudentPin(member.code) || pin === '123456';
         }
 
         function handleStudentAccountLogin(event) {
             event.preventDefault();
             const code = (document.getElementById('student-login-code').value || '').trim();
             const pin = (document.getElementById('student-login-pin').value || '').trim();
-            const errEl = document.getElementById('student-login-error');
+            const errBox = document.getElementById('student-login-error');
 
-            const member = db.members.find(m => m.code.toLowerCase() === code.toLowerCase());
+            const member = db.members.find(m => String(m.code).trim().toLowerCase() === code.toLowerCase());
             if (!member || !verifyStudentPin(member, pin)) {
-                errEl.classList.remove('hidden');
+                errBox.classList.remove('hidden');
                 playBeep('error');
                 return;
             }
 
-            errEl.classList.add('hidden');
-            document.getElementById('student-login-pin').value = '';
-            unlockStudentPortal(member);
+            errBox.classList.add('hidden');
+            stopStudentCameraScanner();
             playBeep('success');
-            showToast('Selamat datang di Ruang Baca Digital, ' + member.name + '!', 'success');
+            unlockStudentPortal(member);
         }
 
         async function toggleStudentCameraScanner() {
@@ -3524,46 +3597,40 @@
                 stopStudentCameraScanner();
                 return;
             }
+
+            const video = document.getElementById('student-barcode-video');
+            const hint = document.getElementById('camera-scan-hint');
+            box.classList.remove('hidden');
+            document.getElementById('btn-camera-scan-label').textContent = 'Tutup Kamera Pemindai';
+
             try {
-                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                    showToast('Browser HP tidak mendukung akses kamera langsung. Gunakan login NISN & PIN.', 'error');
-                    return;
-                }
                 studentCameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: 'environment' }
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
                 });
-                const video = document.getElementById('student-barcode-video');
                 video.srcObject = studentCameraStream;
                 await video.play();
-                box.classList.remove('hidden');
-                document.getElementById('btn-camera-scan-label').textContent = 'Kamera Aktif • Arahkan ke Kartu...';
 
                 if ('BarcodeDetector' in window) {
-                    let detector;
-                    try {
-                        detector = new window.BarcodeDetector({
-                            formats: ['code_128', 'code_39', 'ean_13', 'qr_code']
-                        });
-                    } catch (detErr) {
-                        detector = new window.BarcodeDetector();
-                    }
+                    const detector = new BarcodeDetector({ formats: ['code_128', 'code_39', 'ean_13', 'qr_code'] });
                     studentBarcodeScanTimer = setInterval(async () => {
-                        if (video.readyState < 2) return;
+                        if (!studentCameraStream || video.readyState < 2) return;
                         try {
-                            const barcodes = await detector.detect(video);
-                            if (barcodes && barcodes.length > 0) {
-                                const detectedVal = (barcodes[0].rawValue || '').trim();
-                                if (detectedVal) {
-                                    handleScannedStudentCard(detectedVal);
+                            const codes = await detector.detect(video);
+                            if (codes && codes.length > 0) {
+                                const scannedVal = (codes[0].rawValue || '').trim();
+                                if (scannedVal) {
+                                    handleScannedStudentCard(scannedVal);
                                 }
                             }
-                        } catch (err) {}
+                        } catch (e) {}
                     }, 350);
                 } else {
-                    document.getElementById('camera-scan-hint').textContent = 'Browser belum mendukung auto-detect barcode. Silakan ketik NISN di bawah.';
+                    hint.textContent = 'Browser HP ini belum mendukung deteksi barcode otomatis. Silakan ketik NISN di bawah.';
                 }
             } catch (err) {
-                showToast('Izin kamera ditolak atau tidak tersedia. Gunakan NISN & PIN.', 'error');
+                hint.textContent = 'Izin kamera ditolak atau tidak tersedia. Gunakan login NISN & PIN.';
+                showToast('Tidak dapat mengakses kamera HP. Silakan login memakai NISN & PIN.', 'error');
             }
         }
 
@@ -3577,117 +3644,68 @@
                 studentCameraStream = null;
             }
             const box = document.getElementById('student-camera-box');
+            const label = document.getElementById('btn-camera-scan-label');
             if (box) box.classList.add('hidden');
-            const lbl = document.getElementById('btn-camera-scan-label');
-            if (lbl) lbl.textContent = 'Scan Barcode Kartu Pustaka (Kamera HP)';
+            if (label) label.textContent = 'Scan Barcode Kartu Pustaka (Kamera HP)';
         }
 
         function handleScannedStudentCard(scannedCode) {
-            const member = db.members.find(m => m.code.toLowerCase() === scannedCode.toLowerCase());
+            const member = db.members.find(m => String(m.code).trim().toLowerCase() === scannedCode.toLowerCase());
             if (!member) {
                 playBeep('error');
-                showToast('Barcode kartu "' + scannedCode + '" tidak terdaftar!', 'error');
+                document.getElementById('camera-scan-hint').textContent = 'Barcode "' + scannedCode + '" tidak terdaftar sebagai anggota.';
                 return;
             }
             stopStudentCameraScanner();
-            unlockStudentPortal(member);
             playBeep('success');
-            showToast('Kartu terverifikasi! Selamat membaca, ' + member.name + '.', 'success');
+            unlockStudentPortal(member);
         }
 
         function unlockStudentPortal(member) {
-            // Pastikan sesi admin tidak aktif saat siswa masuk
-            sessionStorage.removeItem(SESSION_AUTH_KEY);
-            currentStudentSession = { id: member.id, code: member.code };
+            currentStudentSession = {
+                id: member.id,
+                code: member.code,
+                name: member.name,
+                unit: member.unit,
+                photo: member.photo || ''
+            };
             sessionStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify(currentStudentSession));
 
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('student-shell').classList.remove('hidden');
 
-            renderStudentPortal();
-        }
-
-        function logoutStudentPortal() {
-            stopLibraryAmbience();
-            if (studyTimerInterval) {
-                clearInterval(studyTimerInterval);
-                studyTimerInterval = null;
-            }
-            currentStudentSession = null;
-            sessionStorage.removeItem(STUDENT_SESSION_KEY);
-            document.getElementById('student-shell').classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
-            switchLoginRole('student');
-        }
-
-        function getActiveStudentMember() {
-            if (!currentStudentSession) return null;
-            return db.members.find(m => m.code === currentStudentSession.code) || null;
-        }
-
-        function getStudentReadingStats(studentCode) {
-            const key = 'simpusaka_stu_stats_' + studentCode;
-            try {
-                return JSON.parse(localStorage.getItem(key) || '{"minutes":0,"booksOpened":[]}');
-            } catch (e) {
-                return { minutes: 0, booksOpened: [] };
-            }
-        }
-
-        function addStudentReadingMinutes(studentCode, mins, bookId) {
-            const stats = getStudentReadingStats(studentCode);
-            stats.minutes = (Number(stats.minutes) || 0) + mins;
-            if (bookId && !stats.booksOpened.includes(bookId)) {
-                stats.booksOpened.push(bookId);
-            }
-            localStorage.setItem('simpusaka_stu_stats_' + studentCode, JSON.stringify(stats));
-        }
-
-        function renderStudentPortal() {
-            const member = getActiveStudentMember();
-            if (!member) {
-                logoutStudentPortal();
-                return;
-            }
-
             document.getElementById('stu-header-name').textContent = member.name;
-            document.getElementById('stu-header-class').textContent = member.unit || 'Siswa';
-            document.getElementById('stu-header-meta').textContent = 'NISN: ' + member.code + ' • ' + (db.settings.libName || 'Perpustakaan');
+            document.getElementById('stu-header-class').textContent = member.unit;
+            document.getElementById('stu-header-meta').textContent = 'NISN: ' + member.code + ' • ' + (db.settings.libName || 'Perpustakaan SMA Negeri 2 Kampar');
 
             const avatarBox = document.getElementById('stu-avatar-box');
             if (member.photo) {
                 avatarBox.innerHTML = '<img src="' + member.photo + '" class="w-full h-full object-cover">';
             } else {
-                avatarBox.textContent = member.name.charAt(0).toUpperCase();
+                avatarBox.textContent = String(member.name || 'S').charAt(0).toUpperCase();
             }
 
-            const bannerEl = document.getElementById('stu-holiday-banner');
-            if (bannerEl) {
-                bannerEl.textContent = db.settings.holidayBanner || 'Selamat datang di Ruang Baca Digital SMA Negeri 2 Kampar! Pilih e-book favoritmu dan kerjakan tugas literasi dari rumah.';
+            if (db.settings.holidayBanner) {
+                document.getElementById('stu-holiday-banner').textContent = db.settings.holidayBanner;
             }
 
-            const stats = getStudentReadingStats(member.code);
-            const mySubmissions = (db.submissions || []).filter(s => s.studentCode === member.code);
-            document.getElementById('stu-reading-minutes').textContent = stats.minutes || 0;
-            document.getElementById('stu-tasks-done').textContent = mySubmissions.length;
+            switchStudentTab('library');
+            renderStudentDashboard();
+            showToast('Selamat datang di Ruang Baca Digital, ' + member.name + '!', 'success');
+        }
 
-            // Render Lencana Literasi
-            const badges = [
-                { icon: '🌱', label: 'Pembaca Aktif', unlocked: true },
-                { icon: '📚', label: 'Kutu Buku Liburan', unlocked: (stats.minutes >= 15 || stats.booksOpened.length >= 2) },
-                { icon: '✍️', label: 'Peresensi Andal', unlocked: mySubmissions.length >= 1 },
-                { icon: '🏆', label: 'Duta Literasi Sekolah', unlocked: mySubmissions.length >= 3 }
-            ];
-            document.getElementById('stu-badges-row').innerHTML = badges.map(b =>
-                '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ' +
-                (b.unlocked ? 'bg-emerald-700 text-white shadow-2xs' : 'bg-slate-200/70 text-slate-400') + '">' +
-                '<span>' + b.icon + '</span><span>' + b.label + '</span></span>'
-            ).join('');
-
-            renderStudentBooksGrid();
-            renderStudentTasksSection();
-            renderStudentProfileTab();
+        function logoutStudentPortal() {
+            if (isAmbiencePlaying) toggleLibraryAmbience();
+            if (studyTimerInterval) {
+                clearInterval(studyTimerInterval);
+                studyTimerInterval = null;
+            }
+            sessionStorage.removeItem(STUDENT_SESSION_KEY);
+            currentStudentSession = null;
+            document.getElementById('student-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            switchLoginRole('student');
         }
 
         function switchStudentTab(tabName) {
@@ -3701,6 +3719,46 @@
                     btn.className = 'stu-tab-btn py-2.5 px-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
                 }
             });
+
+            if (tabName === 'library') renderStudentBooksGrid();
+            if (tabName === 'tasks') renderStudentTasksTab();
+            if (tabName === 'profile') renderStudentProfileTab();
+        }
+
+        function getStudentReadingStats() {
+            if (!currentStudentSession) return { minutes: 0, tasks: 0 };
+            const key = 'simpusaka_stu_stats_' + currentStudentSession.code;
+            let saved = { minutes: 0 };
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) saved = JSON.parse(raw);
+            } catch (e) {}
+            const taskCount = (db.submissions || []).filter(s => String(s.studentCode) === String(currentStudentSession.code)).length;
+            return { minutes: saved.minutes || 0, tasks: taskCount };
+        }
+
+        function addStudentReadingMinutes(mins) {
+            if (!currentStudentSession) return;
+            const key = 'simpusaka_stu_stats_' + currentStudentSession.code;
+            const stats = getStudentReadingStats();
+            const updated = { minutes: (stats.minutes || 0) + mins };
+            localStorage.setItem(key, JSON.stringify(updated));
+            renderStudentDashboard();
+        }
+
+        function renderStudentDashboard() {
+            const stats = getStudentReadingStats();
+            document.getElementById('stu-reading-minutes').textContent = stats.minutes;
+            document.getElementById('stu-tasks-done').textContent = stats.tasks;
+
+            const badges = [];
+            badges.push('<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">🌱 Sahabat Pustaka</span>');
+            if (stats.minutes >= 15) badges.push('<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">📖 Pembaca Tekun (15+ mnt)</span>');
+            if (stats.tasks >= 1) badges.push('<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">✍️ Penulis Ringkasan</span>');
+            if (stats.tasks >= 3) badges.push('<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">🏆 Duta Literasi Liburan</span>');
+
+            document.getElementById('stu-badges-row').innerHTML = badges.join('');
+            renderStudentBooksGrid();
         }
 
         function setStudentBookFilter(filter) {
@@ -3716,115 +3774,92 @@
         }
 
         function renderStudentBooksGrid() {
-            const search = (document.getElementById('stu-book-search').value || '').toLowerCase().trim();
+            const q = (document.getElementById('stu-book-search').value || '').toLowerCase().trim();
             const grid = document.getElementById('stu-books-grid');
-            const datalist = document.getElementById('stu-books-datalist');
-
-            if (datalist) {
-                datalist.innerHTML = db.books.map(b => '<option value="' + escapeHTML(b.title) + '">').join('');
-            }
 
             const filtered = db.books.filter(b => {
-                const bType = b.bookType || (b.ebookUrl ? 'E-Book' : 'Fisik');
-                const isEbook = bType.includes('E-Book') || Boolean(b.ebookUrl);
+                const isEbook = Boolean(b.ebookUrl) || (b.bookType && b.bookType.includes('E-Book'));
                 if (currentStudentBookFilter === 'ebook' && !isEbook) return false;
-                if (currentStudentBookFilter === 'physical' && bType === 'E-Book') return false;
-                return b.title.toLowerCase().includes(search) ||
-                    b.author.toLowerCase().includes(search) ||
-                    (b.category || '').toLowerCase().includes(search) ||
-                    (b.ddc || '').toLowerCase().includes(search);
+                if (currentStudentBookFilter === 'physical' && isEbook && b.bookType === 'E-Book') return false;
+                return String(b.title).toLowerCase().includes(q) ||
+                       String(b.author).toLowerCase().includes(q) ||
+                       String(b.category || '').toLowerCase().includes(q);
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = '<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">Belum ada koleksi buku/e-book yang sesuai pencarian.</div>';
+                grid.innerHTML = '<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">Belum ada buku atau e-book yang sesuai dengan pencarian.</div>';
                 return;
             }
 
-            const coverPalettes = [
-                'from-emerald-800 to-teal-950',
-                'from-sky-800 to-slate-900',
-                'from-amber-700 to-orange-950',
-                'from-indigo-800 to-slate-950'
-            ];
+            grid.innerHTML = filtered.map(book => {
+                const hasEbook = Boolean(book.ebookUrl) || (book.bookType && book.bookType.includes('E-Book'));
+                const badge = hasEbook
+                    ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">E-Book Digital</span>'
+                    : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700">Buku Rak (' + escapeHTML(book.shelf || '-') + ')</span>';
 
-            grid.innerHTML = filtered.map((book, idx) => {
-                const bType = book.bookType || (book.ebookUrl ? 'E-Book' : 'Fisik');
-                const isEbook = bType.includes('E-Book') || Boolean(book.ebookUrl);
-                const palette = coverPalettes[idx % coverPalettes.length];
-
-                return '<div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between">' +
-                    '<div class="p-3.5 flex gap-3">' +
-                        '<div class="w-16 h-22 rounded-xl bg-gradient-to-br ' + palette + ' text-white p-2 flex flex-col justify-between shrink-0 shadow-xs">' +
-                            '<span class="text-[8px] font-mono opacity-80">DDC ' + escapeHTML(book.ddc || '000') + '</span>' +
-                            '<div class="text-[10px] font-extrabold leading-tight line-clamp-3">' + escapeHTML(book.title) + '</div>' +
-                            '<span class="text-[8px] text-amber-300 truncate">' + escapeHTML(book.category || 'Pustaka') + '</span>' +
+                return '<div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col justify-between gap-3">' +
+                    '<div class="space-y-1.5">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            badge +
+                            '<span class="text-[10px] font-mono text-slate-400">DDC: ' + escapeHTML(book.ddc || '-') + '</span>' +
                         '</div>' +
-                        '<div class="min-w-0 flex-1 space-y-1">' +
-                            '<div class="flex items-center gap-1.5 flex-wrap">' +
-                                '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ' + (isEbook ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700') + '">' + escapeHTML(bType) + '</span>' +
-                                (book.category ? '<span class="text-[10px] font-semibold text-emerald-700">' + escapeHTML(book.category) + '</span>' : '') +
-                            '</div>' +
-                            '<h4 class="text-sm font-extrabold text-slate-800 leading-snug">' + escapeHTML(book.title) + '</h4>' +
-                            '<p class="text-xs text-slate-500 truncate">' + escapeHTML(book.author) + (book.year ? ' (' + escapeHTML(book.year) + ')' : '') + '</p>' +
-                            '<p class="text-[11px] text-slate-500">Rak: <strong>' + escapeHTML(book.shelf || '-') + '</strong> • Stok fisik: <strong>' + (book.stock || 0) + '</strong></p>' +
-                        '</div>' +
+                        '<h4 class="text-sm font-extrabold text-slate-900 leading-snug">' + escapeHTML(book.title) + '</h4>' +
+                        '<p class="text-xs text-slate-500">' + escapeHTML(book.author) + (book.category ? ' • ' + escapeHTML(book.category) : '') + '</p>' +
                     '</div>' +
-                    '<div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">' +
-                        '<button type="button" onclick="openEbookReader(\\'' + book.id + '\\')" class="flex-1 py-2 px-3 rounded-xl ' + (isEbook ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-slate-800 hover:bg-slate-900 text-white') + ' text-xs font-bold transition">' +
-                            (isEbook ? '📖 Baca E-Book' : '🔍 Buka Detail & Tugas') +
+                    '<div class="flex items-center gap-2 pt-2 border-t border-slate-100">' +
+                        '<button type="button" onclick="openEbookReader(\\'' + book.id + '\\')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">' +
+                            (book.ebookUrl ? '📖 Baca E-Book' : '📖 Detail & Catat') +
+                        '</button>' +
+                        '<button type="button" onclick="selectBookForStudentTask(\\'' + escapeHTML(book.title).replace(/'/g, "\\\\'") + '\\')" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition" title="Kerjakan tugas untuk buku ini">' +
+                            '✍️ Tugas' +
                         '</button>' +
                     '</div>' +
                 '</div>';
             }).join('');
         }
 
-        function normalizeEbookEmbedUrl(rawUrl) {
-            const url = String(rawUrl || '').trim();
-            if (!url) return '';
-            // Konversi otomatis tautan Google Drive /view atau /edit menjadi /preview agar tampil mulus di HP
-            const driveMatch = url.match(/drive\\.google\\.com\\/file\\/d\\/([^/]+)/);
+        function formatEmbedEbookUrl(rawUrl) {
+            if (!rawUrl) return '';
+            const driveMatch = rawUrl.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);
             if (driveMatch && driveMatch[1]) {
                 return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
             }
-            return url;
+            return rawUrl;
         }
 
         function openEbookReader(bookId) {
             const book = db.books.find(b => b.id === bookId);
-            const member = getActiveStudentMember();
-            if (!book || !member) return;
-
+            if (!book) return;
             currentReaderBook = book;
-            addStudentReadingMinutes(member.code, 2, book.id);
-            renderStudentPortal();
 
             document.getElementById('reader-book-title').textContent = book.title;
             document.getElementById('reader-book-author').textContent = book.author + (book.publisher ? ' • ' + book.publisher : '');
 
-            const bmKey = 'simpusaka_bm_' + member.code + '_' + book.id;
-            document.getElementById('reader-bookmark-page').value = localStorage.getItem(bmKey) || '1';
+            const bmKey = 'simpusaka_bm_' + (currentStudentSession ? currentStudentSession.code : 'guest') + '_' + book.id;
+            document.getElementById('reader-bookmark-page').value = localStorage.getItem(bmKey) || 1;
 
             const iframe = document.getElementById('reader-iframe');
-            const fallbackBox = document.getElementById('reader-fallback-box');
-            const embedUrl = normalizeEbookEmbedUrl(book.ebookUrl);
+            const fallback = document.getElementById('reader-fallback-box');
 
-            if (embedUrl) {
-                iframe.src = embedUrl;
+            if (book.ebookUrl) {
+                iframe.src = formatEmbedEbookUrl(book.ebookUrl);
                 iframe.classList.remove('hidden');
-                fallbackBox.classList.add('hidden');
+                fallback.classList.add('hidden');
             } else {
                 iframe.src = 'about:blank';
                 iframe.classList.add('hidden');
-                fallbackBox.classList.remove('hidden');
+                fallback.classList.remove('hidden');
                 document.getElementById('reader-book-details').innerHTML =
-                    '<h3 class="text-lg font-extrabold">' + escapeHTML(book.title) + '</h3>' +
-                    '<p class="text-xs opacity-80">Pengarang: ' + escapeHTML(book.author) + ' | Penerbit: ' + escapeHTML(book.publisher || '-') + ' (' + escapeHTML(book.year || '-') + ')</p>' +
-                    '<p class="text-xs opacity-80">Kode Eksemplar: ' + escapeHTML(book.code) + ' | No. Panggil DDC: ' + escapeHTML(book.ddc || '-') + ' | Lokasi Rak: ' + escapeHTML(book.shelf || '-') + '</p>';
+                    '<p><strong>Judul:</strong> ' + escapeHTML(book.title) + '</p>' +
+                    '<p><strong>Pengarang:</strong> ' + escapeHTML(book.author) + '</p>' +
+                    '<p><strong>Penerbit / Tahun:</strong> ' + escapeHTML(book.publisher || '-') + ' (' + escapeHTML(book.year || '-') + ')</p>' +
+                    '<p><strong>Kode Rak Fisik:</strong> ' + escapeHTML(book.shelf || '-') + ' (Stok tersedia: ' + book.stock + ')</p>';
             }
 
             const modal = document.getElementById('ebook-reader-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            addStudentReadingMinutes(5);
         }
 
         function closeEbookReader() {
@@ -3837,306 +3872,270 @@
         function setReaderTheme(theme) {
             const area = document.getElementById('reader-content-area');
             if (theme === 'sepia') {
-                area.style.backgroundColor = '#fdf6e3';
-                area.style.color = '#433422';
+                area.className = 'flex-1 overflow-y-auto relative bg-amber-50 text-amber-950';
             } else if (theme === 'dark') {
-                area.style.backgroundColor = '#0f172a';
-                area.style.color = '#e2e8f0';
+                area.className = 'flex-1 overflow-y-auto relative bg-slate-900 text-slate-100';
             } else {
-                area.style.backgroundColor = '#ffffff';
-                area.style.color = '#0f172a';
+                area.className = 'flex-1 overflow-y-auto relative bg-white text-slate-900';
             }
         }
 
         function saveReaderBookmark() {
-            const member = getActiveStudentMember();
-            if (!member || !currentReaderBook) return;
-            const page = document.getElementById('reader-bookmark-page').value || '1';
-            localStorage.setItem('simpusaka_bm_' + member.code + '_' + currentReaderBook.id, page);
-            showToast('Penanda halaman ' + page + ' tersimpan!', 'success');
+            if (!currentReaderBook || !currentStudentSession) return;
+            const page = document.getElementById('reader-bookmark-page').value;
+            const bmKey = 'simpusaka_bm_' + currentStudentSession.code + '_' + currentReaderBook.id;
+            localStorage.setItem(bmKey, page);
+            showToast('Penanda halaman ' + page + ' disimpan.', 'success');
         }
 
         function jumpFromReaderToTask() {
             const title = currentReaderBook ? currentReaderBook.title : '';
             closeEbookReader();
+            selectBookForStudentTask(title);
+        }
+
+        function selectBookForStudentTask(bookTitle) {
             switchStudentTab('tasks');
-            if (title) {
-                document.getElementById('stu-task-book-title').value = title;
-            }
+            document.getElementById('stu-task-book-title').value = bookTitle;
             document.getElementById('stu-task-work-card').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Suasana Pustaka Virtual (Web Audio API Ambience Generator - 100% Offline)
+        // ==================== SUASANA PUSTAKA VIRTUAL (WEB AUDIO AMBIENCE + POMODORO) ====================
         function toggleLibraryAmbience() {
+            const btn = document.getElementById('btn-library-ambience');
+            const label = document.getElementById('ambience-label');
+
             if (isAmbiencePlaying) {
-                stopLibraryAmbience();
+                if (ambienceAudioCtx) {
+                    ambienceAudioCtx.close().catch(() => {});
+                    ambienceAudioCtx = null;
+                }
+                isAmbiencePlaying = false;
+                label.textContent = 'Suasana Pustaka: Mati';
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 font-semibold transition';
                 return;
             }
+
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
                 ambienceAudioCtx = new AudioCtx();
                 const bufferSize = 2 * ambienceAudioCtx.sampleRate;
                 const noiseBuffer = ambienceAudioCtx.createBuffer(1, bufferSize, ambienceAudioCtx.sampleRate);
                 const output = noiseBuffer.getChannelData(0);
-                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                let lastOut = 0.0;
                 for (let i = 0; i < bufferSize; i++) {
                     const white = Math.random() * 2 - 1;
-                    b0 = 0.99886 * b0 + white * 0.0555179;
-                    b1 = 0.99332 * b1 + white * 0.0750759;
-                    b2 = 0.96900 * b2 + white * 0.1538520;
-                    b3 = 0.86650 * b3 + white * 0.3104856;
-                    b4 = 0.55000 * b4 + white * 0.5329522;
-                    b5 = -0.7616 * b5 - white * 0.0168980;
-                    output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.025;
-                    b6 = white * 0.115926;
+                    output[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = output[i];
+                    output[i] *= 0.25;
                 }
-                const whiteNoise = ambienceAudioCtx.createBufferSource();
-                whiteNoise.buffer = noiseBuffer;
-                whiteNoise.loop = true;
+                const brownNoise = ambienceAudioCtx.createBufferSource();
+                brownNoise.buffer = noiseBuffer;
+                brownNoise.loop = true;
 
                 const filter = ambienceAudioCtx.createBiquadFilter();
                 filter.type = 'lowpass';
-                filter.frequency.value = 420;
+                filter.frequency.value = 380;
 
                 ambienceGainNode = ambienceAudioCtx.createGain();
-                ambienceGainNode.gain.value = 0.45;
+                ambienceGainNode.gain.value = 0.25;
 
-                whiteNoise.connect(filter);
+                brownNoise.connect(filter);
                 filter.connect(ambienceGainNode);
                 ambienceGainNode.connect(ambienceAudioCtx.destination);
-                whiteNoise.start(0);
+                brownNoise.start(0);
 
                 isAmbiencePlaying = true;
-                document.getElementById('ambience-label').textContent = 'Suasana Pustaka: Aktif';
-                showToast('Suasana ruang baca tenang diaktifkan.', 'success');
-            } catch (e) {}
-        }
-
-        function stopLibraryAmbience() {
-            if (ambienceAudioCtx) {
-                try { ambienceAudioCtx.close(); } catch (e) {}
-                ambienceAudioCtx = null;
+                label.textContent = 'Suasana Hujan Pustaka: Aktif';
+                btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold transition';
+                showToast('Suasana hujan tenang ruang baca diaktifkan.', 'success');
+            } catch (e) {
+                showToast('Audio suasana tidak didukung di browser ini.', 'error');
             }
-            isAmbiencePlaying = false;
-            const lbl = document.getElementById('ambience-label');
-            if (lbl) lbl.textContent = 'Suasana Pustaka: Mati';
         }
 
         function toggleStudyTimer() {
+            const display = document.getElementById('study-timer-display');
             if (studyTimerInterval) {
                 clearInterval(studyTimerInterval);
                 studyTimerInterval = null;
-                showToast('Timer fokus dijeda.', 'success');
+                showToast('Timer baca dijeda.', 'success');
                 return;
             }
-            showToast('Timer fokus pustaka 25 menit dimulai!', 'success');
+
+            showToast('Sesi fokus baca 25 menit dimulai!', 'success');
             studyTimerInterval = setInterval(() => {
-                if (studyTimerSeconds > 0) {
-                    studyTimerSeconds--;
-                    const m = String(Math.floor(studyTimerSeconds / 60)).padStart(2, '0');
-                    const s = String(studyTimerSeconds % 60).padStart(2, '0');
-                    document.getElementById('study-timer-display').textContent = m + ':' + s;
-                    if (studyTimerSeconds % 60 === 0) {
-                        const member = getActiveStudentMember();
-                        if (member) {
-                            addStudentReadingMinutes(member.code, 1, null);
-                            document.getElementById('stu-reading-minutes').textContent = getStudentReadingStats(member.code).minutes;
-                        }
-                    }
-                } else {
+                studyTimerSeconds--;
+                if (studyTimerSeconds <= 0) {
                     clearInterval(studyTimerInterval);
                     studyTimerInterval = null;
                     studyTimerSeconds = 25 * 60;
+                    addStudentReadingMinutes(25);
                     playBeep('success');
-                    showToast('Sesi baca 25 menit selesai! Hebat!', 'success');
+                    showToast('Hebat! Kamu menyelesaikan 25 menit fokus membaca (+25 menit literasi).', 'success');
                 }
+                const m = String(Math.floor(studyTimerSeconds / 60)).padStart(2, '0');
+                const s = String(studyTimerSeconds % 60).padStart(2, '0');
+                display.textContent = m + ':' + s;
             }, 1000);
         }
 
-        // Tugas Literasi & Bukti Setor Digital Siswa
-        function renderStudentTasksSection() {
-            const member = getActiveStudentMember();
-            if (!member) return;
-
-            const tasks = db.tasks || [];
-            const mySubs = (db.submissions || []).filter(s => s.studentCode === member.code);
+        // ==================== MEJA TUGAS LITERASI & KARTU BUKTI SETOR PNG ====================
+        function renderStudentTasksTab() {
             const listEl = document.getElementById('stu-tasks-list');
             const selectEl = document.getElementById('stu-task-select');
+            const datalistEl = document.getElementById('stu-books-datalist');
 
-            selectEl.innerHTML = '<option value="Tugas Mandiri Literasi Liburan">Tugas Mandiri Literasi Liburan (Bebas Pilih Buku)</option>' +
-                tasks.map(t => '<option value="' + escapeHTML(t.title) + '">' + escapeHTML(t.title) + (t.target ? ' (' + escapeHTML(t.target) + ')' : '') + '</option>').join('');
+            datalistEl.innerHTML = db.books.map(b => '<option value="' + escapeHTML(b.title) + '">').join('');
 
+            const tasks = db.tasks || [];
             if (tasks.length === 0) {
-                listEl.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-500">Belum ada tugas khusus dari guru. Kamu tetap bisa mengumpulkan <strong>Tugas Mandiri Literasi Liburan</strong> di bawah ini!</div>';
-                return;
+                listEl.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-500">Belum ada tugas khusus dari guru. Kamu dapat langsung mengisi <strong>Tugas Mandiri Literasi Liburan</strong> di bawah ini!</div>';
+            } else {
+                listEl.innerHTML = tasks.map(t =>
+                    '<div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-1">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<span class="text-xs font-extrabold text-emerald-950">' + escapeHTML(t.title) + '</span>' +
+                            (t.deadline ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Batas: ' + formatDateID(t.deadline) + '</span>' : '') +
+                        '</div>' +
+                        '<p class="text-xs text-slate-600">' + escapeHTML(t.instruction) + '</p>' +
+                    '</div>'
+                ).join('');
             }
 
-            listEl.innerHTML = tasks.map(t => {
-                const done = mySubs.some(s => s.taskTitle === t.title);
-                return '<div class="p-3.5 rounded-xl border ' + (done ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50') + ' space-y-1.5">' +
-                    '<div class="flex items-center justify-between gap-2">' +
-                        '<span class="font-extrabold text-xs text-slate-800">' + escapeHTML(t.title) + '</span>' +
-                        '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (done ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900') + '">' + (done ? '✓ Sudah Dikumpulkan' : 'Belum Dikerjakan') + '</span>' +
-                    '</div>' +
-                    '<p class="text-xs text-slate-600">' + escapeHTML(t.instruction) + '</p>' +
-                    '<div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">' +
-                        '<span>Target: ' + escapeHTML(t.target || 'Semua Kelas') + (t.deadline ? ' • Batas: ' + formatDateID(t.deadline) : '') + '</span>' +
-                        '<button type="button" onclick="selectTaskForWork(\\'' + escapeHTML(t.title).replace(/'/g, '') + '\\')" class="text-emerald-700 font-bold underline">Kerjakan →</button>' +
-                    '</div>' +
-                '</div>';
-            }).join('');
-        }
-
-        function selectTaskForWork(title) {
-            document.getElementById('stu-task-select').value = title;
-            document.getElementById('stu-task-work-card').scrollIntoView({ behavior: 'smooth' });
+            selectEl.innerHTML = '<option value="Tugas Mandiri Literasi Liburan">Tugas Mandiri Literasi Liburan (Bebas Pilih Buku)</option>' +
+                tasks.map(t => '<option value="' + escapeHTML(t.title) + '">' + escapeHTML(t.title) + '</option>').join('');
         }
 
         async function submitStudentTask(event) {
             event.preventDefault();
-            const member = getActiveStudentMember();
-            if (!member) return;
+            if (!currentStudentSession) return;
 
             const taskTitle = document.getElementById('stu-task-select').value;
             const bookTitle = document.getElementById('stu-task-book-title').value.trim();
             const summary = document.getElementById('stu-task-summary').value.trim();
             const quote = document.getElementById('stu-task-quote').value.trim();
-            const verifyCode = 'TGS-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 7).toUpperCase();
-            const submittedAt = formatDateID(getTodayISO()) + ' ' + getCurrentTimeHHMM();
 
+            const verifyCode = 'LBC-' + Date.now().toString(36).toUpperCase().slice(-6);
             const submission = {
                 id: generateUID(),
-                verifyCode,
-                studentCode: member.code,
-                studentName: member.name,
-                studentUnit: member.unit,
-                taskTitle,
-                bookTitle,
-                summary,
-                quote,
-                submittedAt
+                verifyCode: verifyCode,
+                studentCode: currentStudentSession.code,
+                studentName: currentStudentSession.name,
+                studentUnit: currentStudentSession.unit,
+                taskTitle: taskTitle,
+                bookTitle: bookTitle,
+                summary: summary,
+                quote: quote,
+                submittedAt: getTodayISO() + ' ' + getCurrentTimeHHMM()
             };
 
             if (!Array.isArray(db.submissions)) db.submissions = [];
             db.submissions.unshift(submission);
-            addStudentReadingMinutes(member.code, 10, null);
             saveDB(false, true);
-
-            // Kirim ke Google Apps Script jika URL tersedia
-            if (db.settings.gasUrl) {
-                try {
-                    await fetch(db.settings.gasUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ action: 'submitTask', submission })
-                    });
-                } catch (e) {}
-            }
+            addStudentReadingMinutes(15);
 
             document.getElementById('stu-task-summary').value = '';
             document.getElementById('stu-task-quote').value = '';
-            renderStudentPortal();
-            drawStudentReceiptCard(submission);
-            playBeep('success');
-            showToast('Tugas berhasil dikumpulkan! Kode bukti: ' + verifyCode, 'success');
+
+            renderStudentReceiptCard(submission);
+
+            if (db.settings.gasUrl) {
+                try {
+                    await postToGasEndpoint(db.settings.gasUrl, { action: 'submitTask', submission: submission });
+                    showToast('Tugas berhasil dikirim ke server perpustakaan & Kartu Bukti Setor dibuat!', 'success');
+                } catch (err) {
+                    showToast('Tugas tersimpan di HP & Kartu Bukti Setor dibuat!', 'success');
+                }
+            } else {
+                showToast('Tugas tersimpan & Kartu Bukti Setor berhasil dibuat!', 'success');
+            }
         }
 
-        function drawStudentReceiptCard(sub) {
+        function renderStudentReceiptCard(sub) {
             lastReceiptData = sub;
             const wrap = document.getElementById('stu-receipt-preview-wrap');
-            const canvas = document.getElementById('stu-receipt-canvas');
-            if (!wrap || !canvas) return;
+            wrap.classList.remove('hidden');
 
+            const canvas = document.getElementById('stu-receipt-canvas');
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
+
+            const grad = ctx.createLinearGradient(0, 0, 680, 400);
+            grad.addColorStop(0, '#022c22');
+            grad.addColorStop(1, '#065f46');
+            ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 680, 400);
 
-            // Header Kartu Bukti
-            ctx.fillStyle = '#064e3b';
-            ctx.fillRect(0, 0, 680, 86);
-            ctx.fillStyle = '#f59e0b';
-            ctx.fillRect(0, 86, 680, 6);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(14, 14, 652, 372);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.fillText('SIMPUSAKA • SMA NEGERI 2 KAMPAR', 34, 48);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('BUKTI SETOR TUGAS LITERASI DIGITAL', 28, 38);
-            ctx.font = '13px sans-serif';
+            ctx.font = '800 22px Inter, sans-serif';
+            ctx.fillText('KARTU BUKTI SETOR TUGAS LITERASI', 34, 80);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.fillRect(34, 100, 612, 185);
+
+            ctx.fillStyle = '#a7f3d0';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('NAMA SISWA   : ' + sub.studentName.toUpperCase(), 50, 130);
+            ctx.fillText('NISN / KELAS : ' + sub.studentCode + ' • ' + sub.studentUnit, 50, 158);
+            ctx.fillText('JENIS TUGAS  : ' + sub.taskTitle.slice(0, 46), 50, 186);
+            ctx.fillText('BUKU DIBACA  : ' + sub.bookTitle.slice(0, 46), 50, 214);
+            ctx.fillText('WAKTU SETOR  : ' + sub.submittedAt, 50, 242);
+
+            ctx.fillStyle = '#fef08a';
+            ctx.font = 'bold 16px monospace';
+            ctx.fillText('KODE VERIFIKASI: ' + sub.verifyCode, 50, 272);
+
             ctx.fillStyle = '#d1fae5';
-            ctx.fillText((db.settings.libName || 'Perpustakaan SMA Negeri 2 Kampar') + ' • SIMPUSAKA', 28, 64);
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Tunjukkan kartu digital ini kepada Guru / Pustakawan sebagai bukti sah literasi liburan.', 34, 330);
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.fillText('STATUS: TERVERIFIKASI SISTEM SIMPUSAKA', 34, 355);
 
-            // Isi Kartu
-            ctx.fillStyle = '#0f172a';
-            ctx.font = 'bold 15px sans-serif';
-            const rows = [
-                ['Kode Verifikasi', sub.verifyCode],
-                ['Nama Siswa', sub.studentName + ' (' + sub.studentUnit + ')'],
-                ['ID / NISN', sub.studentCode],
-                ['Judul Tugas', sub.taskTitle],
-                ['Buku Dibaca', sub.bookTitle],
-                ['Waktu Kumpul', sub.submittedAt]
-            ];
-            let y = 130;
-            rows.forEach(([label, val]) => {
-                ctx.fillStyle = '#475569';
-                ctx.font = '14px sans-serif';
-                ctx.fillText(label, 28, y);
-                ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 14px sans-serif';
-                ctx.fillText(': ' + String(val || '-').slice(0, 48), 185, y);
-                y += 34;
-            });
-
-            // Footer Stempel Sah
-            ctx.fillStyle = '#ecfdf5';
-            ctx.fillRect(28, 342, 624, 38);
-            ctx.fillStyle = '#065f46';
-            ctx.font = 'bold 13px sans-serif';
-            ctx.fillText('✓ TERVERIFIKASI SISTEM SIMPUSAKA — Tunjukkan bukti ini saat masuk sekolah', 44, 366);
-
-            wrap.classList.remove('hidden');
             wrap.scrollIntoView({ behavior: 'smooth' });
         }
 
         function downloadStudentReceiptPNG() {
             const canvas = document.getElementById('stu-receipt-canvas');
-            if (!canvas || !lastReceiptData) return;
             const a = document.createElement('a');
             a.href = canvas.toDataURL('image/png');
-            a.download = 'Bukti_Tugas_' + lastReceiptData.studentCode + '_' + lastReceiptData.verifyCode + '.png';
+            a.download = 'Bukti-Literasi-' + (lastReceiptData ? lastReceiptData.verifyCode : 'SIMPUSAKA') + '.png';
             a.click();
         }
 
         function renderStudentProfileTab() {
-            const member = getActiveStudentMember();
-            if (!member) return;
-
-            const today = getTodayISO();
-            const myLoans = db.loans.filter(l => l.memberId === member.id && l.status === 'borrowed');
+            if (!currentStudentSession) return;
+            const loans = db.loans.filter(l => String(l.memberCodeSnapshot) === String(currentStudentSession.code) && l.status === 'borrowed');
             const loansEl = document.getElementById('stu-active-loans-list');
 
-            if (myLoans.length === 0) {
-                loansEl.innerHTML = '<div class="text-slate-500">Tidak ada buku fisik perpustakaan yang sedang kamu pinjam saat ini.</div>';
+            if (loans.length === 0) {
+                loansEl.innerHTML = '<p class="text-slate-500">Kamu tidak memiliki pinjaman buku fisik aktif saat ini.</p>';
             } else {
-                loansEl.innerHTML = myLoans.map(l => {
-                    const late = l.dueDate < today;
-                    return '<div class="p-3 rounded-xl border ' + (late ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-slate-50') + ' flex justify-between items-center gap-2">' +
+                loansEl.innerHTML = loans.map(l =>
+                    '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">' +
                         '<div><div class="font-bold text-slate-800">' + escapeHTML(l.bookTitleSnapshot) + '</div><div class="text-[11px] text-slate-500">Jatuh tempo: ' + formatDateID(l.dueDate) + '</div></div>' +
-                        '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ' + (late ? 'bg-rose-600 text-white' : 'bg-emerald-100 text-emerald-800') + '">' + (late ? 'Terlambat' : 'Dipinjam') + '</span>' +
-                    '</div>';
-                }).join('');
+                        '<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px]">Dipinjam</span>' +
+                    '</div>'
+                ).join('');
             }
 
-            const mySubs = (db.submissions || []).filter(s => s.studentCode === member.code);
+            const subs = (db.submissions || []).filter(s => String(s.studentCode) === String(currentStudentSession.code));
             const subsEl = document.getElementById('stu-my-submissions-list');
-            if (mySubs.length === 0) {
-                subsEl.innerHTML = '<div class="text-slate-500">Belum ada tugas literasi yang dikumpulkan.</div>';
+            if (subs.length === 0) {
+                subsEl.innerHTML = '<p class="text-slate-500">Belum ada tugas yang dikumpulkan.</p>';
             } else {
-                subsEl.innerHTML = mySubs.map(s =>
-                    '<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">' +
-                        '<div><div class="font-bold text-slate-800">' + escapeHTML(s.taskTitle) + '</div><div class="text-[11px] text-slate-500">Buku: ' + escapeHTML(s.bookTitle) + ' • ' + escapeHTML(s.submittedAt) + '</div></div>' +
-                        '<span class="font-mono text-[10px] font-bold px-2 py-1 rounded bg-emerald-100 text-emerald-900">' + escapeHTML(s.verifyCode) + '</span>' +
+                subsEl.innerHTML = subs.map(s =>
+                    '<div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 flex items-center justify-between gap-2">' +
+                        '<div><div class="font-bold text-slate-800">' + escapeHTML(s.bookTitle) + '</div><div class="text-[11px] text-slate-500">' + escapeHTML(s.taskTitle) + ' • ' + escapeHTML(s.submittedAt) + '</div></div>' +
+                        '<span class="font-mono text-[10px] font-extrabold px-2 py-1 rounded bg-white border border-emerald-300 text-emerald-800">' + escapeHTML(s.verifyCode) + '</span>' +
                     '</div>'
                 ).join('');
             }
@@ -4144,80 +4143,43 @@
 
         async function changeStudentPin(event) {
             event.preventDefault();
-            const member = getActiveStudentMember();
-            if (!member) return;
-
+            if (!currentStudentSession) return;
             const p1 = document.getElementById('stu-new-pin').value.trim();
             const p2 = document.getElementById('stu-confirm-pin').value.trim();
-            if (p1.length < 4 || p1 !== p2) {
-                showToast('PIN minimal 4 karakter dan harus sama dengan konfirmasi!', 'error');
+            if (p1 !== p2) {
+                showToast('Konfirmasi PIN tidak cocok!', 'error');
                 return;
             }
-
-            member.pinHash = window._simpusakaDigest256(p1);
-            saveDB(false, true);
-
-            if (db.settings.gasUrl) {
-                try {
-                    await fetch(db.settings.gasUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ action: 'updateStudentPin', code: member.code, pinHash: member.pinHash })
-                    });
-                } catch (e) {}
-            }
-
-            document.getElementById('stu-new-pin').value = '';
-            document.getElementById('stu-confirm-pin').value = '';
-            showToast('PIN siswa berhasil diperbarui!', 'success');
-        }
-
-        // ==================== ADMIN PORTAL SISWA & CLOUD SYNC (GAS) ====================
-        function renderAdminPortalSection() {
-            const gasInp = document.getElementById('set-gas-url');
-            const banInp = document.getElementById('set-holiday-banner');
-            if (gasInp) gasInp.value = db.settings.gasUrl || '';
-            if (banInp) banInp.value = db.settings.holidayBanner || '';
-
-            const tasksList = document.getElementById('admin-tasks-list');
-            if (tasksList) {
-                const tasks = db.tasks || [];
-                if (tasks.length === 0) {
-                    tasksList.innerHTML = '<div class="py-4 text-xs text-slate-400">Belum ada daftar tugas khusus yang dibuat.</div>';
-                } else {
-                    tasksList.innerHTML = tasks.map(t =>
-                        '<div class="py-3 flex items-center justify-between gap-3">' +
-                            '<div><div class="font-bold text-sm text-slate-800">' + escapeHTML(t.title) + ' <span class="text-xs font-normal text-emerald-700">(' + escapeHTML(t.target || 'Semua Kelas') + ')</span></div><div class="text-xs text-slate-500">' + escapeHTML(t.instruction) + '</div></div>' +
-                            '<button type="button" onclick="deleteLiteracyTask(\\'' + t.id + '\\')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">Hapus</button>' +
-                        '</div>'
-                    ).join('');
+            const member = db.members.find(m => String(m.code) === String(currentStudentSession.code));
+            if (member) {
+                member.pinHash = window._simpusakaDigest256(p1);
+                saveDB(false, true);
+                if (db.settings.gasUrl) {
+                    try {
+                        await postToGasEndpoint(db.settings.gasUrl, {
+                            action: 'updateStudentPin',
+                            code: member.code,
+                            pinHash: member.pinHash
+                        });
+                    } catch (e) {}
                 }
-            }
-
-            const subBody = document.getElementById('admin-submissions-body');
-            if (subBody) {
-                const subs = db.submissions || [];
-                if (subs.length === 0) {
-                    subBody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">Belum ada tugas siswa yang masuk.</td></tr>';
-                } else {
-                    subBody.innerHTML = subs.map(s =>
-                        '<tr class="hover:bg-slate-50">' +
-                            '<td class="py-2.5 px-3"><div class="font-bold text-slate-800">' + escapeHTML(s.studentName) + '</div><div class="text-slate-500">' + escapeHTML(s.studentUnit) + ' • ' + escapeHTML(s.studentCode) + '</div></td>' +
-                            '<td class="py-2.5 px-3"><div class="font-bold text-emerald-800">' + escapeHTML(s.taskTitle) + '</div><div class="text-slate-600">Buku: ' + escapeHTML(s.bookTitle) + '</div></td>' +
-                            '<td class="py-2.5 px-3 max-w-xs"><div class="text-slate-700 line-clamp-3">' + escapeHTML(s.summary) + '</div>' + (s.quote ? '<div class="italic text-slate-500 mt-1">"' + escapeHTML(s.quote) + '"</div>' : '') + '</td>' +
-                            '<td class="py-2.5 px-3"><div class="font-mono font-bold text-slate-800">' + escapeHTML(s.verifyCode) + '</div><div class="text-slate-500">' + escapeHTML(s.submittedAt) + '</div></td>' +
-                        '</tr>'
-                    ).join('');
-                }
+                document.getElementById('stu-new-pin').value = '';
+                document.getElementById('stu-confirm-pin').value = '';
+                showToast('PIN pribadi berhasil diperbarui!', 'success');
             }
         }
 
+        // ==================== SINKRONISASI CLOUD & MANAJEMEN TUGAS (ADMIN) ====================
         function savePortalCloudSettings() {
-            db.settings.gasUrl = (document.getElementById('set-gas-url').value || '').trim();
-            db.settings.holidayBanner = (document.getElementById('set-holiday-banner').value || '').trim();
+            db.settings.gasUrl = document.getElementById('set-gas-url').value.trim();
+            db.settings.holidayBanner = document.getElementById('set-holiday-banner').value.trim();
             saveDB(true, true);
-            showToast('Pengaturan Portal Siswa & URL Cloud tersimpan!', 'success');
+            if (db.settings.gasUrl) {
+                pushPortalDataToCloud(true);
+            } else {
+                setCloudBadgeState('none');
+                showToast('Pengaturan Portal Siswa disimpan (URL Cloud dikosongkan).', 'success');
+            }
         }
 
         function saveLiteracyTask(event) {
@@ -4226,182 +4188,214 @@
             db.tasks.unshift({
                 id: generateUID(),
                 title: document.getElementById('task-title').value.trim(),
-                target: document.getElementById('task-target').value.trim(),
+                target: document.getElementById('task-target').value.trim() || 'Semua Kelas',
                 deadline: document.getElementById('task-deadline').value,
                 instruction: document.getElementById('task-instruction').value.trim()
             });
             document.getElementById('task-title').value = '';
+            document.getElementById('task-target').value = '';
+            document.getElementById('task-deadline').value = '';
             document.getElementById('task-instruction').value = '';
             saveDB(true, true);
-            showToast('Tugas literasi baru berhasil ditambahkan!', 'success');
+            scheduleAutoSyncToCloud(400);
+            showToast('Tugas literasi liburan ditambahkan & disinkronkan!', 'success');
         }
 
         function deleteLiteracyTask(id) {
             db.tasks = (db.tasks || []).filter(t => t.id !== id);
             saveDB(true, true);
+            scheduleAutoSyncToCloud(400);
             showToast('Tugas dihapus.', 'success');
+        }
+
+        function renderAdminPortalSection() {
+            const gasInput = document.getElementById('set-gas-url');
+            const bannerInput = document.getElementById('set-holiday-banner');
+            if (gasInput) gasInput.value = db.settings.gasUrl || '';
+            if (bannerInput) bannerInput.value = db.settings.holidayBanner || '';
+
+            const tasksList = document.getElementById('admin-tasks-list');
+            if (tasksList) {
+                const tasks = db.tasks || [];
+                tasksList.innerHTML = tasks.length === 0
+                    ? '<p class="text-xs text-slate-400 py-2">Belum ada tugas literasi khusus yang dibuat.</p>'
+                    : tasks.map(t =>
+                        '<div class="py-2.5 flex items-center justify-between gap-3">' +
+                            '<div><div class="text-xs font-bold text-slate-800">' + escapeHTML(t.title) + ' <span class="text-slate-400 font-normal">(' + escapeHTML(t.target) + ')</span></div><div class="text-[11px] text-slate-500">' + escapeHTML(t.instruction) + '</div></div>' +
+                            '<button type="button" onclick="deleteLiteracyTask(\\'' + t.id + '\\')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Hapus</button>' +
+                        '</div>'
+                    ).join('');
+            }
+
+            const subsBody = document.getElementById('admin-submissions-body');
+            if (subsBody) {
+                const subs = db.submissions || [];
+                subsBody.innerHTML = subs.length === 0
+                    ? '<tr><td colspan="4" class="py-6 text-center text-slate-400">Belum ada tugas siswa yang masuk.</td></tr>'
+                    : subs.map(s =>
+                        '<tr class="hover:bg-slate-50">' +
+                            '<td class="py-2.5 px-3"><div class="font-bold text-slate-800">' + escapeHTML(s.studentName) + '</div><div class="text-slate-500">' + escapeHTML(s.studentCode) + ' • ' + escapeHTML(s.studentUnit) + '</div></td>' +
+                            '<td class="py-2.5 px-3"><div class="font-bold text-emerald-800">' + escapeHTML(s.bookTitle) + '</div><div class="text-slate-500">' + escapeHTML(s.taskTitle) + '</div></td>' +
+                            '<td class="py-2.5 px-3 max-w-xs"><div class="line-clamp-2 text-slate-700">' + escapeHTML(s.summary) + '</div>' + (s.quote ? '<div class="italic text-slate-500 mt-0.5">"' + escapeHTML(s.quote) + '"</div>' : '') + '</td>' +
+                            '<td class="py-2.5 px-3"><div class="font-mono font-bold text-amber-700">' + escapeHTML(s.verifyCode) + '</div><div class="text-slate-400">' + escapeHTML(s.submittedAt) + '</div></td>' +
+                        '</tr>'
+                    ).join('');
+            }
+        }
+
+        async function pushPortalDataToCloud(showSuccessToast = true) {
+            if (!db.settings.gasUrl) {
+                if (showSuccessToast) showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+                return;
+            }
+            setCloudBadgeState('syncing', 'Cloud: Menyinkronkan...');
+            const payload = {
+                action: 'syncFromAdmin',
+                settings: {
+                    libName: db.settings.libName,
+                    npsn: db.settings.npsn,
+                    address: db.settings.address,
+                    holidayBanner: db.settings.holidayBanner
+                },
+                auth: {
+                    username: db.auth.username,
+                    passwordHash: db.auth.passwordHash
+                },
+                books: db.books.map(b => ({
+                    id: b.id, code: b.code, isbn: b.isbn, ddc: b.ddc, shelf: b.shelf,
+                    title: b.title, author: b.author, publisher: b.publisher, year: b.year,
+                    bookType: b.bookType || 'Fisik', category: b.category || '',
+                    ebookUrl: b.ebookUrl || '', totalStock: b.totalStock || b.stock, stock: b.stock
+                })),
+                members: db.members.map(m => ({
+                    id: m.id, code: m.code, name: m.name, unit: m.unit, gender: m.gender,
+                    phone: m.phone || '', validUntil: m.validUntil, pinHash: m.pinHash || ''
+                })),
+                tasks: db.tasks || []
+            };
+
+            try {
+                const res = await postToGasEndpoint(db.settings.gasUrl, payload);
+                if (res && res.ok) {
+                    setCloudBadgeState('ok', 'Cloud: Tersinkron • ' + getCurrentTimeHHMM());
+                    if (showSuccessToast) {
+                        showToast('Berhasil! ' + db.members.length + ' anggota & ' + db.books.length + ' buku tersimpan di Google Sheets.', 'success');
+                    }
+                } else {
+                    throw new Error('Gagal verifikasi respon server');
+                }
+            } catch (err) {
+                setCloudBadgeState('error', 'Cloud: Gagal Sinkron');
+                if (showSuccessToast) {
+                    showToast('Gagal mengirim data ke Google Sheets. Pastikan akses GAS diset ke "Anyone".', 'error');
+                }
+            }
+        }
+
+        async function pullSubmissionsFromCloud(silent = false) {
+            if (!db.settings.gasUrl) {
+                if (!silent) showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+                return;
+            }
+            try {
+                const res = await fetch(db.settings.gasUrl + '?action=getStudentPortalData&t=' + Date.now());
+                const data = await res.json();
+                if (data && data.ok) {
+                    // Gabungkan data anggota dari Google Sheets tanpa menghapus foto lokal
+                    if (Array.isArray(data.members) && data.members.length > 0) {
+                        const existingMap = new Map(db.members.map(m => [String(m.code).trim().toLowerCase(), m]));
+                        data.members.forEach(cm => {
+                            const key = String(cm.code || '').trim().toLowerCase();
+                            if (!key) return;
+                            const localMem = existingMap.get(key);
+                            if (localMem) {
+                                localMem.name = cm.name || localMem.name;
+                                localMem.unit = cm.unit || localMem.unit;
+                                localMem.gender = cm.gender || localMem.gender;
+                                localMem.phone = cm.phone || localMem.phone;
+                                localMem.validUntil = cm.validUntil || localMem.validUntil;
+                                if (cm.pinHash) localMem.pinHash = cm.pinHash;
+                            } else {
+                                db.members.push({
+                                    id: cm.id || generateUID(),
+                                    code: String(cm.code),
+                                    name: cm.name || 'Siswa',
+                                    unit: cm.unit || 'Siswa',
+                                    gender: cm.gender || 'Laki-laki',
+                                    phone: cm.phone || '',
+                                    validUntil: cm.validUntil || addDaysISO(getTodayISO(), 1095),
+                                    pinHash: cm.pinHash || '',
+                                    photo: ''
+                                });
+                            }
+                        });
+                    }
+                    if (Array.isArray(data.books) && data.books.length > 0 && db.books.length === 0) {
+                        db.books = data.books;
+                    }
+                    if (Array.isArray(data.tasks) && data.tasks.length > 0 && (!db.tasks || db.tasks.length === 0)) {
+                        db.tasks = data.tasks;
+                    }
+                }
+
+                const subRes = await fetch(db.settings.gasUrl + '?action=pullSubmissions&t=' + Date.now());
+                const subData = await subRes.json();
+                if (subData && subData.ok && Array.isArray(subData.submissions)) {
+                    const existingIds = new Set((db.submissions || []).map(s => s.verifyCode));
+                    subData.submissions.forEach(s => {
+                        if (s.verifyCode && !existingIds.has(s.verifyCode)) {
+                            db.submissions.unshift(s);
+                        }
+                    });
+                }
+
+                saveDB(true, false);
+                setCloudBadgeState('ok', 'Cloud: Tersinkron • ' + getCurrentTimeHHMM());
+                if (!silent) showToast('Data anggota & tugas siswa berhasil diselaraskan dari Google Sheets!', 'success');
+            } catch (err) {
+                setCloudBadgeState('error', 'Cloud: Gagal Tarik');
+                if (!silent) showToast('Gagal menarik data dari Google Sheets.', 'error');
+            }
+        }
+
+        async function fetchCloudDataForStudent(manual = false) {
+            if (!db.settings.gasUrl) return;
+            const statusText = document.getElementById('student-cloud-status-text');
+            if (statusText) statusText.textContent = 'Menyinkronkan katalog & anggota...';
+            try {
+                const res = await fetch(db.settings.gasUrl + '?action=getStudentPortalData&t=' + Date.now());
+                const data = await res.json();
+                if (data && data.ok) {
+                    if (data.auth && data.auth.username && data.auth.passwordHash) {
+                        db.auth = normalizeAuthObject(data.auth);
+                    }
+                    if (Array.isArray(data.books) && data.books.length > 0) db.books = data.books;
+                    if (Array.isArray(data.members) && data.members.length > 0) db.members = data.members;
+                    if (Array.isArray(data.tasks)) db.tasks = data.tasks;
+                    if (data.settings && data.settings.holidayBanner) db.settings.holidayBanner = data.settings.holidayBanner;
+                    saveDB(false, false);
+                    if (statusText) statusText.textContent = 'Terhubung • ' + db.books.length + ' Koleksi & ' + db.members.length + ' Anggota siap';
+                    if (manual) showToast('Data portal siswa diperbarui dari server!', 'success');
+                }
+            } catch (err) {
+                if (statusText) statusText.textContent = 'Mode Offline (memakai data tersimpan di HP)';
+            }
         }
 
         function exportSubmissionsCSV() {
             const subs = db.submissions || [];
-            if (subs.length === 0) {
-                showToast('Belum ada data tugas terkumpul.', 'error');
-                return;
-            }
-            const rows = [['Kode Bukti', 'NISN', 'Nama Siswa', 'Kelas', 'Judul Tugas', 'Buku Dibaca', 'Ringkasan', 'Kutipan', 'Waktu Kumpul']];
-            subs.forEach(s => {
-                rows.push([s.verifyCode, s.studentCode, s.studentName, s.studentUnit, s.taskTitle, s.bookTitle, s.summary, s.quote, s.submittedAt]);
-            });
-            const csv = rows.map(r => r.map(escapeCSVField).join(',')).join('\\n');
-            downloadCSVFile('Rekap_Tugas_Literasi_SMAN2Kampar_' + getTodayISO() + '.csv', csv);
-            showToast('Rekap tugas siswa berhasil diekspor ke CSV!', 'success');
+            const header = 'Kode Verifikasi,NISN,Nama Siswa,Kelas,Tugas,Judul Buku,Ringkasan,Kutipan,Waktu Kumpul';
+            const rows = subs.map(s =>
+                [s.verifyCode, s.studentCode, s.studentName, s.studentUnit, s.taskTitle, s.bookTitle, s.summary, s.quote, s.submittedAt]
+                    .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
+            );
+            downloadCSVFile('rekap-tugas-literasi-' + getTodayISO() + '.csv', header + '\\n' + rows.join('\\n'));
         }
-
-        async function pushPortalDataToCloud() {
-            const url = (document.getElementById('set-gas-url').value || db.settings.gasUrl || '').trim();
-            if (!url) {
-                showToast('Isi URL Web App Google Apps Script terlebih dahulu!', 'error');
-                return;
-            }
-            savePortalCloudSettings();
-            showToast('Mengirim katalog buku, data siswa & tugas ke Google Sheets...', 'success');
-
-            const safeMembers = db.members.map(m => ({
-                id: m.id,
-                code: m.code,
-                name: m.name,
-                unit: m.unit,
-                gender: m.gender,
-                validUntil: m.validUntil,
-                pinHash: m.pinHash || ''
-            }));
-
-            try {
-                await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'syncFromAdmin',
-                        settings: {
-                            libName: db.settings.libName,
-                            npsn: db.settings.npsn,
-                            address: db.settings.address,
-                            holidayBanner: db.settings.holidayBanner
-                        },
-                        auth: {
-                            username: db.auth.username,
-                            passwordHash: db.auth.passwordHash
-                        },
-                        books: db.books,
-                        members: safeMembers,
-                        tasks: db.tasks || []
-                    })
-                });
-                showToast('Data berhasil dipublikasikan ke Portal Siswa Cloud!', 'success');
-            } catch (err) {
-                showToast('Gagal terhubung ke URL Google Apps Script.', 'error');
-            }
-        }
-
-        async function pullSubmissionsFromCloud() {
-            const url = (document.getElementById('set-gas-url').value || db.settings.gasUrl || '').trim();
-            if (!url) {
-                showToast('Isi URL Web App Google Apps Script terlebih dahulu!', 'error');
-                return;
-            }
-            try {
-                const res = await fetch(url + '?action=pullSubmissions');
-                const data = await res.json();
-                if (data && Array.isArray(data.submissions)) {
-                    const existingCodes = new Set((db.submissions || []).map(s => s.verifyCode));
-                    let added = 0;
-                    data.submissions.forEach(sub => {
-                        if (sub.verifyCode && !existingCodes.has(sub.verifyCode)) {
-                            db.submissions.unshift(sub);
-                            added++;
-                        }
-                    });
-                    if (Array.isArray(data.pinUpdates)) {
-                        data.pinUpdates.forEach(u => {
-                            const m = db.members.find(x => x.code === u.code);
-                            if (m && u.pinHash) m.pinHash = u.pinHash;
-                        });
-                    }
-                    saveDB(true, true);
-                    showToast('Berhasil menarik ' + added + ' tugas baru siswa dari Google Sheets!', 'success');
-                }
-            } catch (err) {
-                showToast('Gagal menarik data dari Google Apps Script. Pastikan akses Web App disetel "Anyone".', 'error');
-            }
-        }
-
-        async function fetchCloudDataForStudent(manualTrigger = false) {
-            const url = (db.settings.gasUrl || '').trim();
-            if (!url) return;
-            const statusEl = document.getElementById('student-cloud-status-text');
-            if (statusEl) statusEl.textContent = 'Menyinkronkan e-book & tugas terbaru...';
-
-            try {
-                const res = await fetch(url + '?action=getStudentPortalData');
-                const data = await res.json();
-                if (data && data.ok) {
-                    if (Array.isArray(data.books)) db.books = data.books;
-                    if (Array.isArray(data.members)) {
-                        data.members.forEach(cm => {
-                            const localIdx = db.members.findIndex(lm => lm.code === cm.code);
-                            if (localIdx !== -1) {
-                                db.members[localIdx] = Object.assign({}, db.members[localIdx], cm);
-                            } else {
-                                db.members.push(cm);
-                            }
-                        });
-                    }
-                    if (Array.isArray(data.tasks)) db.tasks = data.tasks;
-                    if (data.settings) {
-                        db.settings = Object.assign({}, db.settings, data.settings);
-                    }
-                    if (data.auth && data.auth.username && data.auth.passwordHash) {
-                        db.auth = normalizeAuthObject(data.auth);
-                    }
-                    saveDB(false, false);
-                    if (statusEl) statusEl.textContent = 'Terhubung ke Pustaka Digital (' + db.books.length + ' koleksi)';
-                    if (manualTrigger) showToast('Katalog e-book & tugas terbaru berhasil dimuat!', 'success');
-                    if (currentStudentSession) renderStudentPortal();
-                }
-            } catch (e) {
-                if (statusEl) statusEl.textContent = 'Mode Offline (Menggunakan data tersimpan)';
-            }
-        }
-
-        // Ekspos fungsi handler HTML inline ke global window
-        Object.assign(window, {
-            togglePasswordField, handleAdminLogin, lockApplication, updateAdminCredentials,
-            exportJSONBackup, handleRestoreJSON, downloadSelfContainedHTML, switchTab,
-            setScannerMode, focusScannerInput, resetScannerSession, handleScannerKeydown,
-            populateLoanDropdowns, updateCalculatedDueDate, createManualLoan, returnLoan, extendLoan,
-            renderActiveLoansTable, saveBook, editBook, resetBookForm, deleteBook, renderBooksTable,
-            toggleBookSelection, toggleSelectAllBooks, printBookLabels, handleMemberPhotoUpload,
-            saveMember, editMember, resetMemberForm, deleteMember, renderMembersTable,
-            toggleMemberSelection, toggleSelectAllMembers, printMemberCards, resetReportFilters,
-            renderReportsTable, printCirculationReport, handleAssetUpload, removeAsset, saveSettings,
-            promptClearAllData, downloadBookCSVTemplate, exportBooksCSV, importBooksCSV,
-            downloadMemberCSVTemplate, exportMembersCSV, importMembersCSV, exportLoansCSV,
-            closeModal, showToast,
-            switchLoginRole, handleStudentAccountLogin, toggleStudentCameraScanner, stopStudentCameraScanner,
-            logoutStudentPortal, switchStudentTab, setStudentBookFilter, renderStudentBooksGrid,
-            openEbookReader, closeEbookReader, setReaderTheme, saveReaderBookmark, jumpFromReaderToTask,
-            toggleLibraryAmbience, toggleStudyTimer, selectTaskForWork, submitStudentTask,
-            downloadStudentReceiptPNG, changeStudentPin, savePortalCloudSettings, saveLiteracyTask,
-            deleteLiteracyTask, exportSubmissionsCSV, pushPortalDataToCloud, pullSubmissionsFromCloud,
-            fetchCloudDataForStudent
-        });
             `;
 
-            // Enkripsi & eksekusi self-decoding runtime payload (XOR + UTF-8 Base64)
-            const sealedCore = window._simpusakaSeal(rawCoreSource);
-            const unsealedCore = window._simpusakaUnseal(sealedCore);
-            (new Function(unsealedCore))();
+            const encryptedBundle = window._simpusakaSeal(rawCoreSource);
+            const cleanRuntime = window._simpusakaUnseal(encryptedBundle);
+            (new Function(cleanRuntime))();
         })();
     </script>
 </body>
