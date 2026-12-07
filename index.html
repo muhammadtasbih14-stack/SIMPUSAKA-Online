@@ -533,26 +533,21 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 bg-slate-900/90 p-2 rounded-xl border border-emerald-900/80">
-                        <button id="btn-export-json" onclick="exportJSONBackup()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition shadow-xs" title="Unduh cadangan database JSON">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span>Simpan Backup (.JSON)</span>
+                    <div class="grid grid-cols-3 items-center gap-2 bg-slate-900/90 p-2 rounded-xl border border-emerald-900/80 w-full xl:w-auto">
+                        <button id="btn-export-json" onclick="exportJSONBackup()" class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-semibold transition shadow-xs" title="Unduh cadangan database JSON">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span class="truncate">Simpan (.JSON)</span>
                         </button>
 
-                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold transition cursor-pointer border border-slate-700" title="Pulihkan database dari file .JSON">
-                            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                            <span>Pulihkan (.JSON)</span>
+                        <label class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-[11px] sm:text-xs font-semibold transition cursor-pointer border border-slate-700" title="Pulihkan database dari file .JSON">
+                            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span class="truncate">Pulihkan (.JSON)</span>
                             <input type="file" accept=".json" class="hidden" onchange="handleRestoreJSON(event)">
                         </label>
 
-                        <button id="btn-export-html" onclick="downloadSelfContainedHTML()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow-xs" title="Unduh salinan lengkap file HTML ini beserta seluruh data, logo, dan foto di dalamnya">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                            <span>Unduh Aplikasi (.HTML)</span>
-                        </button>
-
-                        <button onclick="lockApplication()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-semibold transition shadow-xs" title="Kunci layar kembali ke halaman Login Admin">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            <span>Kunci / Keluar</span>
+                        <button onclick="lockApplication()" class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-[11px] sm:text-xs font-semibold transition shadow-xs" title="Kunci layar kembali ke halaman Login Admin">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <span class="truncate">Kunci / Keluar</span>
                         </button>
                     </div>
                 </div>
@@ -1331,9 +1326,6 @@
     <!-- ==================== AREA CETAK KHUSUS (@media print) ==================== -->
     <div id="print-area"></div>
 
-    <!-- ==================== EMBEDDED DATABASE PLACEHOLDER ==================== -->
-    <script id="embedded-db-data" type="application/json">null</script>
-
     <!-- ==================== KERNEL PROTEKSI & KRIPTOGRAFI SIMPUSAKA ==================== -->
     <script>
         (function() {
@@ -1644,12 +1636,6 @@
 
         function initDatabase() {
             try {
-                const embeddedEl = document.getElementById('embedded-db-data');
-                let embeddedData = null;
-                if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== 'null') {
-                    embeddedData = parseStoredPayload(embeddedEl.textContent);
-                }
-
                 const localRaw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('simapusaka_sman2kampar_prod_v2');
                 const localData = localRaw ? parseStoredPayload(localRaw) : null;
 
@@ -1659,15 +1645,6 @@
                         ...localData,
                         auth: normalizeAuthObject(localData.auth),
                         settings: { ...db.settings, ...(localData.settings || {}) }
-                    };
-                    localStorage.setItem(STORAGE_KEY, window._simpusakaSeal(JSON.stringify(db)));
-                } else if (embeddedData) {
-                    db = {
-                        ...db,
-                        ...embeddedData,
-                        auth: normalizeAuthObject(embeddedData.auth),
-                        settings: { ...db.settings, ...(embeddedData.settings || {}) },
-                        hasUnexportedChanges: false
                     };
                     localStorage.setItem(STORAGE_KEY, window._simpusakaSeal(JSON.stringify(db)));
                 }
@@ -1748,21 +1725,18 @@
             const badge = document.getElementById('sync-status-badge');
             const dot = document.getElementById('sync-status-dot');
             const text = document.getElementById('sync-status-text');
-            const htmlBtn = document.getElementById('btn-export-html');
             if (!badge || !dot || !text) return;
 
             if (db.hasUnexportedChanges) {
                 badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/50';
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = 'Backup lokal belum diunduh';
-                if (htmlBtn) htmlBtn.classList.add('ring-2', 'ring-amber-300');
+                text.textContent = 'Backup .JSON belum diunduh';
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
                 text.textContent = db.lastBackupTime
                     ? 'Tercadangkan • ' + db.lastBackupTime
-                    : 'Tersimpan Lokal';
-                if (htmlBtn) htmlBtn.classList.remove('ring-2', 'ring-amber-300');
+                    : 'Mode Online Aktif';
             }
         }
 
@@ -1911,7 +1885,7 @@
             showToast('Username & Password Admin berhasil diperbarui!', 'success');
         }
 
-        // ==================== EKSPOR BACKUP (.JSON), PULIHKAN (.JSON), & UNDUH APLIKASI (.HTML) ====================
+        // ==================== EKSPOR BACKUP (.JSON) & PULIHKAN (.JSON) ====================
         function getCurrentTimeHHMM() {
             const now = new Date();
             return now.toTimeString().slice(0, 5);
@@ -1974,35 +1948,6 @@
                 }
             };
             reader.readAsText(file);
-        }
-
-        function downloadSelfContainedHTML() {
-            db.lastBackupTime = getCurrentTimeHHMM();
-            db.hasUnexportedChanges = false;
-            saveDB(false, false);
-
-            const docClone = document.documentElement.cloneNode(true);
-            const embeddedScript = docClone.querySelector('#embedded-db-data');
-            if (embeddedScript) {
-                embeddedScript.textContent = window._simpusakaSeal(JSON.stringify(db));
-            }
-
-            const loginClone = docClone.querySelector('#login-screen');
-            const appClone = docClone.querySelector('#app-shell');
-            const printAreaClone = docClone.querySelector('#print-area');
-            if (loginClone) loginClone.classList.remove('hidden');
-            if (appClone) appClone.classList.add('hidden');
-            if (printAreaClone) printAreaClone.innerHTML = '';
-
-            const fullHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
-            const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'simpusaka-sman2kampar.html';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('File simpusaka-sman2kampar.html beserta seluruh data terenkripsi, logo & TTD berhasil diunduh!', 'success');
         }
 
         // ==================== WEB AUDIO API (EFEK SUARA BEEP SCANNER) ====================
