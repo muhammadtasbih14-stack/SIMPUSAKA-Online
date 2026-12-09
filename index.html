@@ -152,6 +152,8 @@
             }
         }
     </style>
+    <!-- SheetJS (Excel .xlsx / .xls Support) -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -848,16 +850,56 @@
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="downloadBookCSVTemplate()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                                Unduh Template CSV Buku
-                            </button>
-                            <label class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
-                                Impor Massal CSV Buku
-                                <input type="file" accept=".csv" class="hidden" onchange="importBooksCSV(event)">
+                            <!-- Split Button: Unduh Template Excel / CSV -->
+                            <div class="relative inline-flex rounded-xl shadow-2xs" data-dropdown-wrap>
+                                <button type="button" onclick="downloadBookExcelTemplate()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-l-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition">
+                                    <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Unduh Template Excel</span>
+                                </button>
+                                <button type="button" onclick="toggleBookMenuDropdown('book-template-menu', event)" aria-label="Pilih format template" class="px-2 py-2 rounded-r-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-y border-r border-slate-200 text-xs font-bold transition">
+                                    ▾
+                                </button>
+                                <div id="book-template-menu" class="book-action-dropdown hidden absolute left-0 top-full mt-1.5 w-64 rounded-xl bg-white shadow-lg border border-slate-200 py-1.5 z-30 text-xs">
+                                    <button type="button" onclick="closeAllBookDropdowns(); downloadBookExcelTemplate()" class="w-full text-left px-3.5 py-2 hover:bg-emerald-50 text-slate-800 font-bold flex items-center justify-between">
+                                        <span>Template Excel (.xlsx)</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Utama</span>
+                                    </button>
+                                    <button type="button" onclick="closeAllBookDropdowns(); downloadBookCSVTemplate()" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-600 font-semibold">
+                                        Template CSV (.csv)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Gabungan: Impor Massal Excel / CSV Buku -->
+                            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                <span>Impor Massal (Excel / CSV)</span>
+                                <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleBooksFileImport(event)">
                             </label>
-                            <button onclick="exportBooksCSV()" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition">
-                                Ekspor CSV Buku
-                            </button>
+
+                            <!-- Split Button: Ekspor Excel / CSV Buku -->
+                            <div class="relative inline-flex rounded-xl shadow-2xs" data-dropdown-wrap>
+                                <button type="button" onclick="exportBooksExcel(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-l-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">
+                                    <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    <span>Ekspor Excel Buku</span>
+                                </button>
+                                <button type="button" onclick="toggleBookMenuDropdown('book-export-menu', event)" aria-label="Pilih format ekspor" class="px-2 py-2 rounded-r-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border-y border-r border-sky-200 text-xs font-bold transition">
+                                    ▾
+                                </button>
+                                <div id="book-export-menu" class="book-action-dropdown hidden absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-64 rounded-xl bg-white shadow-lg border border-slate-200 py-1.5 z-30 text-xs">
+                                    <button type="button" onclick="closeAllBookDropdowns(); exportBooksExcel(false)" class="w-full text-left px-3.5 py-2 hover:bg-sky-50 text-slate-800 font-bold flex items-center justify-between">
+                                        <span>Ekspor Semua Buku (.xlsx)</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">Excel</span>
+                                    </button>
+                                    <button type="button" onclick="closeAllBookDropdowns(); exportBooksExcel(true)" class="w-full text-left px-3.5 py-2 hover:bg-sky-50 text-slate-700 font-semibold">
+                                        Ekspor Buku Terpilih (.xlsx)
+                                    </button>
+                                    <div class="my-1 border-t border-slate-100"></div>
+                                    <button type="button" onclick="closeAllBookDropdowns(); exportBooksCSV()" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-600 font-semibold">
+                                        Ekspor Semua Buku (.csv)
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
@@ -954,16 +996,56 @@
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="downloadMemberCSVTemplate()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                                Unduh Template CSV Anggota
-                            </button>
-                            <label class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
-                                Impor Massal CSV Anggota
-                                <input type="file" accept=".csv" class="hidden" onchange="importMembersCSV(event)">
+                            <!-- Split Button: Unduh Template Excel / CSV Anggota -->
+                            <div class="relative inline-flex rounded-xl shadow-2xs" data-dropdown-wrap>
+                                <button type="button" onclick="downloadMemberExcelTemplate()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-l-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition">
+                                    <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Unduh Template Excel</span>
+                                </button>
+                                <button type="button" onclick="toggleBookMenuDropdown('member-template-menu', event)" aria-label="Pilih format template anggota" class="px-2 py-2 rounded-r-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-y border-r border-slate-200 text-xs font-bold transition">
+                                    ▾
+                                </button>
+                                <div id="member-template-menu" class="book-action-dropdown hidden absolute left-0 top-full mt-1.5 w-64 rounded-xl bg-white shadow-lg border border-slate-200 py-1.5 z-30 text-xs">
+                                    <button type="button" onclick="closeAllBookDropdowns(); downloadMemberExcelTemplate()" class="w-full text-left px-3.5 py-2 hover:bg-emerald-50 text-slate-800 font-bold flex items-center justify-between">
+                                        <span>Template Excel (.xlsx)</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Utama</span>
+                                    </button>
+                                    <button type="button" onclick="closeAllBookDropdowns(); downloadMemberCSVTemplate()" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-600 font-semibold">
+                                        Template CSV (.csv)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Gabungan: Impor Massal Excel / CSV Anggota -->
+                            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                <span>Impor Massal (Excel / CSV)</span>
+                                <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleMembersFileImport(event)">
                             </label>
-                            <button onclick="exportMembersCSV()" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition">
-                                Ekspor CSV Anggota
-                            </button>
+
+                            <!-- Split Button: Ekspor Excel / CSV Anggota -->
+                            <div class="relative inline-flex rounded-xl shadow-2xs" data-dropdown-wrap>
+                                <button type="button" onclick="exportMembersExcel(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-l-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">
+                                    <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    <span>Ekspor Excel Anggota</span>
+                                </button>
+                                <button type="button" onclick="toggleBookMenuDropdown('member-export-menu', event)" aria-label="Pilih format ekspor anggota" class="px-2 py-2 rounded-r-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border-y border-r border-sky-200 text-xs font-bold transition">
+                                    ▾
+                                </button>
+                                <div id="member-export-menu" class="book-action-dropdown hidden absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-64 rounded-xl bg-white shadow-lg border border-slate-200 py-1.5 z-30 text-xs">
+                                    <button type="button" onclick="closeAllBookDropdowns(); exportMembersExcel(false)" class="w-full text-left px-3.5 py-2 hover:bg-sky-50 text-slate-800 font-bold flex items-center justify-between">
+                                        <span>Ekspor Semua Anggota (.xlsx)</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">Excel</span>
+                                    </button>
+                                    <button type="button" onclick="closeAllBookDropdowns(); exportMembersExcel(true)" class="w-full text-left px-3.5 py-2 hover:bg-sky-50 text-slate-700 font-semibold">
+                                        Ekspor Anggota Terpilih (.xlsx)
+                                    </button>
+                                    <div class="my-1 border-t border-slate-100"></div>
+                                    <button type="button" onclick="closeAllBookDropdowns(); exportMembersCSV()" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-600 font-semibold">
+                                        Ekspor Semua Anggota (.csv)
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
@@ -1320,6 +1402,157 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL PRATINJAU IMPOR BUKU (EXCEL / CSV) ==================== -->
+    <div id="import-books-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Impor Massal Koleksi Buku</span>
+                    <h3 class="text-base font-extrabold text-slate-800 mt-1">Pratinjau & Konfirmasi Impor Data Buku</h3>
+                    <p id="import-books-filename" class="text-xs text-slate-500 font-mono mt-0.5 truncate">-</p>
+                </div>
+                <button type="button" onclick="closeBooksImportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xs font-bold">✕</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[11px] font-semibold text-slate-500">Baris Valid Terbaca</div>
+                    <div id="import-stat-total" class="text-lg font-extrabold text-slate-800 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="text-[11px] font-semibold text-emerald-700">Koleksi Baru</div>
+                    <div id="import-stat-new" class="text-lg font-extrabold text-emerald-800 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                    <div class="text-[11px] font-semibold text-amber-700">Kode Sudah Ada</div>
+                    <div id="import-stat-dup" class="text-lg font-extrabold text-amber-800 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-bold text-slate-700">Mode Penanganan Kode Eksemplar yang Sudah Ada:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer bg-slate-50/60">
+                        <input type="radio" name="import-books-mode" value="skip" checked class="mt-0.5 text-emerald-600 focus:ring-emerald-600">
+                        <div>
+                            <div class="font-bold text-slate-800">Tambah Buku Baru Saja</div>
+                            <div class="text-[11px] text-slate-500">Lewati baris jika Kode Eksemplar sudah terdaftar di katalog.</div>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer bg-slate-50/60">
+                        <input type="radio" name="import-books-mode" value="update" class="mt-0.5 text-emerald-600 focus:ring-emerald-600">
+                        <div>
+                            <div class="font-bold text-slate-800">Perbarui Data & Stok (Upsert)</div>
+                            <div class="text-[11px] text-slate-500">Timpa data/stok buku lama jika kodenya sama & tambahkan yang baru.</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="text-xs font-bold text-slate-700">Pratinjau 5 Data Pertama dari File:</div>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                                <th class="py-2 px-2.5">Kode</th>
+                                <th class="py-2 px-2.5">Judul Buku</th>
+                                <th class="py-2 px-2.5">Pengarang</th>
+                                <th class="py-2 px-2.5">DDC / Rak</th>
+                                <th class="py-2 px-2.5 text-center">Stok</th>
+                                <th class="py-2 px-2.5">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="import-books-preview-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeBooksImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button type="button" onclick="confirmBooksImport()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">
+                    Proses Impor Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PRATINJAU IMPOR ANGGOTA (EXCEL / CSV) ==================== -->
+    <div id="import-members-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Impor Massal Data Anggota</span>
+                    <h3 class="text-base font-extrabold text-slate-800 mt-1">Pratinjau & Konfirmasi Impor Data Anggota</h3>
+                    <p id="import-members-filename" class="text-xs text-slate-500 font-mono mt-0.5 truncate">-</p>
+                </div>
+                <button type="button" onclick="closeMembersImportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 text-xs font-bold">✕</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[11px] font-semibold text-slate-500">Baris Valid Terbaca</div>
+                    <div id="import-member-stat-total" class="text-lg font-extrabold text-slate-800 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="text-[11px] font-semibold text-emerald-700">Anggota Baru</div>
+                    <div id="import-member-stat-new" class="text-lg font-extrabold text-emerald-800 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                    <div class="text-[11px] font-semibold text-amber-700">ID / NISN Sudah Ada</div>
+                    <div id="import-member-stat-dup" class="text-lg font-extrabold text-amber-800 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="text-xs font-bold text-slate-700">Mode Penanganan ID Anggota / NISN yang Sudah Ada:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer bg-slate-50/60">
+                        <input type="radio" name="import-members-mode" value="skip" checked class="mt-0.5 text-emerald-600 focus:ring-emerald-600">
+                        <div>
+                            <div class="font-bold text-slate-800">Tambah Anggota Baru Saja</div>
+                            <div class="text-[11px] text-slate-500">Lewati baris jika ID Anggota / NISN sudah terdaftar di sistem.</div>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 cursor-pointer bg-slate-50/60">
+                        <input type="radio" name="import-members-mode" value="update" class="mt-0.5 text-emerald-600 focus:ring-emerald-600">
+                        <div>
+                            <div class="font-bold text-slate-800">Perbarui Data Anggota (Upsert)</div>
+                            <div class="text-[11px] text-slate-500">Timpa data lama jika ID/NISN sama (PIN & foto tetap aman) & tambah yang baru.</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="text-xs font-bold text-slate-700">Pratinjau 5 Data Pertama dari File:</div>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                                <th class="py-2 px-2.5">ID / NISN</th>
+                                <th class="py-2 px-2.5">Nama Lengkap</th>
+                                <th class="py-2 px-2.5">Kelas / Jabatan</th>
+                                <th class="py-2 px-2.5">L / P</th>
+                                <th class="py-2 px-2.5">No. HP</th>
+                                <th class="py-2 px-2.5">Berlaku s/d</th>
+                                <th class="py-2 px-2.5">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="import-members-preview-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeMembersImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button type="button" onclick="confirmMembersImport()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">
+                    Proses Impor Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== TOAST NOTIFIKASI ==================== -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
 
@@ -1615,8 +1848,25 @@
             bootApp();
         }
 
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('[data-dropdown-wrap]')) {
+                closeAllBookDropdowns();
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closeAllBookDropdowns();
+                const importModal = document.getElementById('import-books-modal');
+                if (importModal && !importModal.classList.contains('hidden')) {
+                    closeBooksImportModal();
+                    return;
+                }
+                const importMembersModal = document.getElementById('import-members-modal');
+                if (importMembersModal && !importMembersModal.classList.contains('hidden')) {
+                    closeMembersImportModal();
+                    return;
+                }
                 const modalEl = document.getElementById('modal-backdrop');
                 const modalOpen = modalEl && !modalEl.classList.contains('hidden');
                 if (modalOpen) {
@@ -3231,63 +3481,409 @@
             return result;
         }
 
+        let pendingImportedBooks = [];
+
+        function toggleBookMenuDropdown(menuId, event) {
+            if (event) event.stopPropagation();
+            const target = document.getElementById(menuId);
+            if (!target) return;
+            const isHidden = target.classList.contains('hidden');
+            closeAllBookDropdowns();
+            if (isHidden) target.classList.remove('hidden');
+        }
+
+        function closeAllBookDropdowns() {
+            document.querySelectorAll('.book-action-dropdown').forEach(el => el.classList.add('hidden'));
+        }
+
         function downloadBookCSVTemplate() {
-            const csv = 'Kode Eksemplar,ISBN,No DDC,Lokasi Rak,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Jumlah Eksemplar Total,Eksemplar Tersedia\n' +
-                        '"B0001","978-602-03-1234-5","813","Rak A-1","Laskar Pelangi","Andrea Hirata","Bentang Pustaka","2005","3","3"\n' +
-                        '"B0002","978-979-22-5678-9","510","Rak B-2","Matematika SMA Kelas XI","Kemendikbud","Pusat Perbukuan","2022","10","10"';
+            const csv = 'Kode Eksemplar,ISBN,No DDC,Lokasi Rak,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Jumlah Eksemplar Total,Eksemplar Tersedia,Jenis Koleksi,Kategori / Mapel,Link E-Book\n' +
+                        '"B0001","978-602-03-1234-5","813","Rak A-1","Laskar Pelangi","Andrea Hirata","Bentang Pustaka","2005","3","3","Fisik","Fiksi / Sastra",""\n' +
+                        '"B0002","978-979-22-5678-9","510","Rak B-2","Matematika SMA Kelas XI","Kemendikbud","Pusat Perbukuan","2022","10","10","Fisik","Matematika",""\n' +
+                        '"EB001","978-623-00-9999-1","899.221","Digital","Antologi Puisi Siswa SMAN 2 Kampar","Tim Literasi SMAN 2 Kampar","Perpustakaan SMAN 2 Kampar","2026","1","1","E-Book","Bahasa Indonesia","https://drive.google.com/file/d/CONTOH_ID_FILE/view"';
             downloadCSVFile('template-buku-simpusaka.csv', csv);
+            showToast('Template CSV buku berhasil diunduh.', 'success');
+        }
+
+        function downloadBookExcelTemplate() {
+            if (typeof XLSX === 'undefined') {
+                showToast('Pustaka Excel sedang offline, mengunduh versi Template CSV sebagai cadangan...', 'error');
+                downloadBookCSVTemplate();
+                return;
+            }
+
+            const headers = [
+                'Kode Eksemplar', 'ISBN', 'No DDC', 'Lokasi Rak', 'Judul Buku',
+                'Pengarang', 'Penerbit', 'Tahun Terbit', 'Jumlah Eksemplar Total',
+                'Eksemplar Tersedia', 'Jenis Koleksi', 'Kategori / Mapel', 'Link E-Book'
+            ];
+
+            const sampleRows = [
+                ['B0001', '978-602-03-1234-5', '813', 'Rak A-1', 'Laskar Pelangi', 'Andrea Hirata', 'Bentang Pustaka', '2005', 3, 3, 'Fisik', 'Fiksi / Sastra', ''],
+                ['B0002', '978-979-22-5678-9', '510', 'Rak B-2', 'Matematika SMA Kelas XI', 'Kemendikbud', 'Pusat Perbukuan', '2022', 10, 10, 'Fisik', 'Matematika', ''],
+                ['EB001', '978-623-00-9999-1', '899.221', 'Digital', 'Antologi Puisi Siswa SMAN 2 Kampar', 'Tim Literasi SMAN 2 Kampar', 'Perpustakaan SMAN 2 Kampar', '2026', 1, 1, 'E-Book', 'Bahasa Indonesia', 'https://drive.google.com/file/d/CONTOH_ID_FILE/view']
+            ];
+
+            const wb = XLSX.utils.book_new();
+            const wsData = XLSX.utils.aoa_to_sheet([headers, ...sampleRows]);
+
+            // Paksa kolom teks (Kode, ISBN, DDC, Tahun) bertipe String agar angka 0 di depan tidak hilang
+            const textCols = [0, 1, 2, 7];
+            for (let r = 1; r <= sampleRows.length; r++) {
+                textCols.forEach(c => {
+                    const ref = XLSX.utils.encode_cell({ r, c });
+                    if (wsData[ref]) {
+                        wsData[ref].t = 's';
+                        wsData[ref].v = String(wsData[ref].v);
+                    }
+                });
+            }
+
+            wsData['!cols'] = [
+                { wch: 16 }, { wch: 20 }, { wch: 12 }, { wch: 14 }, { wch: 36 },
+                { wch: 24 }, { wch: 22 }, { wch: 13 }, { wch: 22 }, { wch: 19 },
+                { wch: 16 }, { wch: 20 }, { wch: 42 }
+            ];
+
+            XLSX.utils.book_append_sheet(wb, wsData, 'Data Buku');
+
+            const guideRows = [
+                ['PANDUAN PENGISIAN TEMPLATE EXCEL BUKU - SIMPUSAKA SMAN 2 KAMPAR'],
+                [''],
+                ['Nama Kolom', 'Wajib?', 'Keterangan & Contoh Pengisian'],
+                ['Kode Eksemplar', 'WAJIB', 'Kode unik tiap judul/eksemplar (Contoh: B0001, B0002). Jangan sampai ganda.'],
+                ['ISBN', 'Opsional', 'Nomor ISBN buku (Contoh: 978-602-03-1234-5).'],
+                ['No DDC', 'Disarankan', 'Nomor klasifikasi Dewey Decimal Classification (Contoh: 813, 510, 004.6).'],
+                ['Lokasi Rak', 'Opsional', 'Nama/kode rak penyimpanan fisik atau tulis Digital untuk e-book (Contoh: Rak A-1).'],
+                ['Judul Buku', 'WAJIB', 'Judul lengkap buku sesuai halaman judul.'],
+                ['Pengarang', 'Disarankan', 'Nama penulis/pengarang utama buku.'],
+                ['Penerbit', 'Opsional', 'Nama penerbit buku.'],
+                ['Tahun Terbit', 'Opsional', 'Tahun terbit 4 digit (Contoh: 2024).'],
+                ['Jumlah Eksemplar Total', 'Disarankan', 'Total eksemplar yang dimiliki perpustakaan (angka, default: 1).'],
+                ['Eksemplar Tersedia', 'Disarankan', 'Jumlah eksemplar yang siap dipinjam di rak (angka, default sama dengan Total).'],
+                ['Jenis Koleksi', 'Opsional', 'Isi dengan: Fisik, E-Book, atau Fisik & E-Book (default: Fisik).'],
+                ['Kategori / Mapel', 'Opsional', 'Mata pelajaran atau kategori buku (Contoh: Fiksi, Matematika, Biologi).'],
+                ['Link E-Book', 'Opsional', 'Tautan Google Drive / PDF jika koleksi memiliki versi digital untuk Portal Siswa.']
+            ];
+            const wsGuide = XLSX.utils.aoa_to_sheet(guideRows);
+            wsGuide['!cols'] = [{ wch: 24 }, { wch: 14 }, { wch: 76 }];
+            XLSX.utils.book_append_sheet(wb, wsGuide, 'Panduan Pengisian');
+
+            XLSX.writeFile(wb, 'template-buku-simpusaka.xlsx');
+            showToast('Template Excel (template-buku-simpusaka.xlsx) berhasil diunduh!', 'success');
         }
 
         function exportBooksCSV() {
-            const header = 'Kode Eksemplar,ISBN,No DDC,Lokasi Rak,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Jumlah Eksemplar Total,Eksemplar Tersedia';
+            if (db.books.length === 0) {
+                showToast('Belum ada data buku untuk diekspor.', 'error');
+                return;
+            }
+            const header = 'Kode Eksemplar,ISBN,No DDC,Lokasi Rak,Judul Buku,Pengarang,Penerbit,Tahun Terbit,Jumlah Eksemplar Total,Eksemplar Tersedia,Jenis Koleksi,Kategori / Mapel,Link E-Book';
             const rows = db.books.map(b =>
-                [b.code, b.isbn, b.ddc, b.shelf, b.title, b.author, b.publisher, b.year, b.totalStock || b.stock, b.stock]
+                [b.code, b.isbn, b.ddc, b.shelf, b.title, b.author, b.publisher, b.year, b.totalStock || b.stock, b.stock, b.bookType || 'Fisik', b.category || '', b.ebookUrl || '']
                     .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
             );
             downloadCSVFile('katalog-buku-simpusaka-' + getTodayISO() + '.csv', header + '\n' + rows.join('\n'));
+            showToast('Katalog CSV buku (' + db.books.length + ' judul) berhasil diekspor.', 'success');
+        }
+
+        function exportBooksExcel(onlySelected = false) {
+            const targetBooks = onlySelected
+                ? db.books.filter(b => selectedBookIds.has(b.id))
+                : db.books;
+
+            if (targetBooks.length === 0) {
+                showToast(onlySelected ? 'Centang minimal 1 buku pada tabel terlebih dahulu.' : 'Belum ada data buku untuk diekspor.', 'error');
+                return;
+            }
+
+            if (typeof XLSX === 'undefined') {
+                showToast('Pustaka Excel sedang offline, mengekspor dalam format CSV...', 'error');
+                exportBooksCSV();
+                return;
+            }
+
+            const headers = [
+                'Kode Eksemplar', 'ISBN', 'No DDC', 'Lokasi Rak', 'Judul Buku',
+                'Pengarang', 'Penerbit', 'Tahun Terbit', 'Jumlah Eksemplar Total',
+                'Eksemplar Tersedia', 'Jenis Koleksi', 'Kategori / Mapel', 'Link E-Book'
+            ];
+
+            const rows = targetBooks.map(b => [
+                String(b.code || ''),
+                String(b.isbn || ''),
+                String(b.ddc || ''),
+                String(b.shelf || ''),
+                String(b.title || ''),
+                String(b.author || ''),
+                String(b.publisher || ''),
+                String(b.year || ''),
+                Number(b.totalStock || b.stock) || 1,
+                Number(b.stock) ?? 0,
+                String(b.bookType || 'Fisik'),
+                String(b.category || ''),
+                String(b.ebookUrl || '')
+            ]);
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+
+            const textCols = [0, 1, 2, 7];
+            for (let r = 1; r <= rows.length; r++) {
+                textCols.forEach(c => {
+                    const ref = XLSX.utils.encode_cell({ r, c });
+                    if (ws[ref]) {
+                        ws[ref].t = 's';
+                        ws[ref].v = String(ws[ref].v);
+                    }
+                });
+            }
+
+            ws['!cols'] = [
+                { wch: 16 }, { wch: 20 }, { wch: 12 }, { wch: 14 }, { wch: 38 },
+                { wch: 24 }, { wch: 22 }, { wch: 13 }, { wch: 22 }, { wch: 19 },
+                { wch: 16 }, { wch: 20 }, { wch: 42 }
+            ];
+
+            XLSX.utils.book_append_sheet(wb, ws, 'Katalog Buku');
+            const prefix = onlySelected ? 'katalog-buku-terpilih-simpusaka-' : 'katalog-buku-simpusaka-';
+            XLSX.writeFile(wb, prefix + getTodayISO() + '.xlsx');
+            showToast('Berhasil mengekspor ' + targetBooks.length + ' judul buku ke file Excel (.xlsx)!', 'success');
+        }
+
+        function normalizeBookColumnIndexMap(headerRow) {
+            const norm = headerRow.map(h => String(h || '').toLowerCase().trim());
+            const findCol = (keywords, fallbackIdx) => {
+                const idx = norm.findIndex(h => keywords.some(k => h === k || h.includes(k)));
+                return idx !== -1 ? idx : fallbackIdx;
+            };
+            const looksLikeHeader = norm.some(h => h.includes('kode') || h.includes('judul') || h.includes('pengarang') || h.includes('isbn'));
+            if (!looksLikeHeader) {
+                return {
+                    hasHeader: false,
+                    code: 0, isbn: 1, ddc: 2, shelf: 3, title: 4, author: 5,
+                    publisher: 6, year: 7, total: 8, avail: 9, bookType: 10, category: 11, ebookUrl: 12
+                };
+            }
+            return {
+                hasHeader: true,
+                code: findCol(['kode eksemplar', 'kode buku', 'no induk', 'kode'], 0),
+                isbn: findCol(['isbn'], 1),
+                ddc: findCol(['ddc', 'klasifikasi', 'no panggil'], 2),
+                shelf: findCol(['lokasi rak', 'rak'], 3),
+                title: findCol(['judul buku', 'judul'], 4),
+                author: findCol(['pengarang', 'penulis'], 5),
+                publisher: findCol(['penerbit'], 6),
+                year: findCol(['tahun terbit', 'tahun'], 7),
+                total: findCol(['jumlah eksemplar total', 'total eksemplar', 'jumlah total', 'total stok', 'jumlah'], 8),
+                avail: findCol(['eksemplar tersedia', 'stok tersedia', 'tersedia', 'stok'], 9),
+                bookType: findCol(['jenis koleksi', 'jenis'], 10),
+                category: findCol(['kategori', 'mapel', 'mata pelajaran'], 11),
+                ebookUrl: findCol(['link e-book', 'link ebook', 'url e-book', 'tautan'], 12)
+            };
+        }
+
+        function parseRawBookRows(rows2D) {
+            const nonEmpty = rows2D.filter(r => Array.isArray(r) && r.some(cell => String(cell ?? '').trim() !== ''));
+            if (nonEmpty.length === 0) return [];
+
+            const colMap = normalizeBookColumnIndexMap(nonEmpty[0]);
+            const startRow = colMap.hasHeader ? 1 : 0;
+            const parsed = [];
+            const seenInFile = new Set();
+
+            for (let i = startRow; i < nonEmpty.length; i++) {
+                const cols = nonEmpty[i];
+                const code = String(cols[colMap.code] ?? '').trim();
+                const title = String(cols[colMap.title] ?? '').trim();
+                if (!code || !title) continue;
+
+                const lowerCode = code.toLowerCase();
+                if (seenInFile.has(lowerCode)) continue;
+                seenInFile.add(lowerCode);
+
+                const rawTotal = String(cols[colMap.total] ?? '').trim();
+                const rawAvail = String(cols[colMap.avail] ?? '').trim();
+                const total = rawTotal !== '' && !isNaN(parseInt(rawTotal, 10)) ? Math.max(1, parseInt(rawTotal, 10)) : 1;
+                const avail = rawAvail !== '' && !isNaN(parseInt(rawAvail, 10)) ? Math.max(0, parseInt(rawAvail, 10)) : total;
+
+                const rawType = String(cols[colMap.bookType] ?? '').trim();
+                let bookType = 'Fisik';
+                if (/fisik.*e-?book|e-?book.*fisik/i.test(rawType)) bookType = 'Fisik & E-Book';
+                else if (/e-?book|digital/i.test(rawType)) bookType = 'E-Book';
+
+                const ebookUrl = String(cols[colMap.ebookUrl] ?? '').trim();
+                if (ebookUrl && bookType === 'Fisik' && !rawType) {
+                    bookType = 'Fisik & E-Book';
+                }
+
+                parsed.push({
+                    code,
+                    isbn: String(cols[colMap.isbn] ?? '').trim(),
+                    ddc: String(cols[colMap.ddc] ?? '').trim() || '000',
+                    shelf: String(cols[colMap.shelf] ?? '').trim() || '-',
+                    title,
+                    author: String(cols[colMap.author] ?? '').trim() || 'Anonim',
+                    publisher: String(cols[colMap.publisher] ?? '').trim() || '-',
+                    year: String(cols[colMap.year] ?? '').trim(),
+                    bookType,
+                    category: String(cols[colMap.category] ?? '').trim(),
+                    ebookUrl,
+                    totalStock: Math.max(total, avail),
+                    stock: avail
+                });
+            }
+            return parsed;
+        }
+
+        function handleBooksFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const fileName = file.name || 'data-buku';
+            const isCSV = fileName.toLowerCase().endsWith('.csv');
+
+            const processParsedRows = (rows2D) => {
+                const parsedList = parseRawBookRows(rows2D);
+                event.target.value = '';
+                if (parsedList.length === 0) {
+                    showToast('Tidak ada baris buku valid yang ditemukan. Pastikan kolom Kode Eksemplar & Judul Buku terisi.', 'error');
+                    return;
+                }
+                openBooksImportModal(fileName, parsedList);
+            };
+
+            if (isCSV) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim() !== '');
+                    const rows2D = lines.map(line => parseCSVLine(line));
+                    processParsedRows(rows2D);
+                };
+                reader.readAsText(file);
+            } else {
+                if (typeof XLSX === 'undefined') {
+                    event.target.value = '';
+                    showToast('Pustaka pembaca Excel belum termuat (periksa koneksi internet) atau gunakan format .CSV.', 'error');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array', raw: false });
+                        const firstSheetName = workbook.SheetNames[0];
+                        const worksheet = workbook.Sheets[firstSheetName];
+                        const rows2D = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+                        processParsedRows(rows2D);
+                    } catch (err) {
+                        event.target.value = '';
+                        showToast('File Excel tidak dapat dibaca. Pastikan format .xlsx / .xls valid.', 'error');
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        }
+
+        function openBooksImportModal(fileName, parsedList) {
+            pendingImportedBooks = parsedList;
+            const existingCodes = new Set(db.books.map(b => String(b.code).trim().toLowerCase()));
+            let newCount = 0;
+            let dupCount = 0;
+
+            parsedList.forEach(item => {
+                if (existingCodes.has(item.code.toLowerCase())) dupCount++;
+                else newCount++;
+            });
+
+            document.getElementById('import-books-filename').textContent = 'File: ' + fileName;
+            document.getElementById('import-stat-total').textContent = parsedList.length;
+            document.getElementById('import-stat-new').textContent = newCount;
+            document.getElementById('import-stat-dup').textContent = dupCount;
+
+            const previewBody = document.getElementById('import-books-preview-body');
+            previewBody.innerHTML = parsedList.slice(0, 5).map(item => {
+                const isDup = existingCodes.has(item.code.toLowerCase());
+                const badge = isDup
+                    ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Sudah Ada</span>'
+                    : '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Baru</span>';
+                return '<tr>' +
+                    '<td class="py-2 px-2.5 font-mono font-bold text-slate-800">' + escapeHTML(item.code) + '</td>' +
+                    '<td class="py-2 px-2.5 font-semibold text-slate-800 max-w-[200px] truncate">' + escapeHTML(item.title) + '</td>' +
+                    '<td class="py-2 px-2.5 text-slate-600">' + escapeHTML(item.author) + '</td>' +
+                    '<td class="py-2 px-2.5 text-slate-600 font-mono">' + escapeHTML(item.ddc) + ' / ' + escapeHTML(item.shelf) + '</td>' +
+                    '<td class="py-2 px-2.5 text-center font-bold">' + item.stock + '/' + item.totalStock + '</td>' +
+                    '<td class="py-2 px-2.5">' + badge + '</td>' +
+                '</tr>';
+            }).join('');
+
+            const modal = document.getElementById('import-books-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBooksImportModal() {
+            const modal = document.getElementById('import-books-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            pendingImportedBooks = [];
+        }
+
+        function confirmBooksImport() {
+            if (!pendingImportedBooks || pendingImportedBooks.length === 0) {
+                closeBooksImportModal();
+                return;
+            }
+
+            const modeEl = document.querySelector('input[name="import-books-mode"]:checked');
+            const mode = modeEl ? modeEl.value : 'skip';
+
+            let added = 0;
+            let updated = 0;
+            let skipped = 0;
+
+            pendingImportedBooks.forEach(item => {
+                const idx = db.books.findIndex(b => String(b.code).trim().toLowerCase() === item.code.toLowerCase());
+                if (idx !== -1) {
+                    if (mode === 'update') {
+                        db.books[idx] = {
+                            ...db.books[idx],
+                            ...item,
+                            id: db.books[idx].id
+                        };
+                        updated++;
+                    } else {
+                        skipped++;
+                    }
+                } else {
+                    db.books.push({
+                        id: generateUID(),
+                        ...item
+                    });
+                    added++;
+                }
+            });
+
+            closeBooksImportModal();
+            saveDB(true, true);
+            if (added > 0 || updated > 0) {
+                scheduleAutoSyncToCloud(400);
+            }
+
+            const parts = [];
+            if (added > 0) parts.push(added + ' buku baru ditambahkan');
+            if (updated > 0) parts.push(updated + ' buku diperbarui');
+            if (skipped > 0) parts.push(skipped + ' kode duplikat dilewati');
+            showToast('Impor selesai: ' + (parts.join(', ') || 'tidak ada perubahan') + '.', 'success');
         }
 
         function importBooksCSV(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const lines = e.target.result.split(/\r?\n/).filter(l => l.trim() !== '');
-                let imported = 0;
-                for (let i = 1; i < lines.length; i++) {
-                    const cols = parseCSVLine(lines[i]);
-                    if (cols.length < 6 || !cols[0] || !cols[4]) continue;
-                    const code = cols[0];
-                    if (db.books.some(b => String(b.code).toLowerCase() === code.toLowerCase())) continue;
-
-                    const total = parseInt(cols[8], 10) || 1;
-                    const avail = cols[9] !== undefined && cols[9] !== '' ? (parseInt(cols[9], 10) ?? total) : total;
-
-                    db.books.push({
-                        id: generateUID(),
-                        code,
-                        isbn: cols[1] || '',
-                        ddc: cols[2] || '000',
-                        shelf: cols[3] || '-',
-                        title: cols[4],
-                        author: cols[5] || 'Anonim',
-                        publisher: cols[6] || '-',
-                        year: cols[7] || '',
-                        bookType: 'Fisik',
-                        category: '',
-                        ebookUrl: '',
-                        totalStock: Math.max(total, avail),
-                        stock: avail
-                    });
-                    imported++;
-                }
-                event.target.value = '';
-                saveDB(true, true);
-                if (imported > 0) scheduleAutoSyncToCloud(400);
-                showToast('Berhasil mengimpor ' + imported + ' koleksi buku baru.', 'success');
-            };
-            reader.readAsText(file);
+            handleBooksFileImport(event);
         }
+
+        let pendingImportedMembers = [];
 
         function downloadMemberCSVTemplate() {
             const defaultValid = addDaysISO(getTodayISO(), 1095);
@@ -3295,50 +3891,395 @@
                         '"0081234567","Ahmad Fauzan","XI IPA 1","Laki-laki","081234567890","' + defaultValid + '"\n' +
                         '"0087654321","Siti Aminah","X.3","Perempuan","082345678901","' + defaultValid + '"';
             downloadCSVFile('template-anggota-simpusaka.csv', csv);
+            showToast('Template CSV anggota berhasil diunduh.', 'success');
+        }
+
+        function downloadMemberExcelTemplate() {
+            if (typeof XLSX === 'undefined') {
+                showToast('Pustaka Excel sedang offline, mengunduh versi Template CSV sebagai cadangan...', 'error');
+                downloadMemberCSVTemplate();
+                return;
+            }
+
+            const defaultValid = addDaysISO(getTodayISO(), 1095);
+            const headers = [
+                'ID Anggota / NISN', 'Nama Lengkap', 'Kelas / Jabatan',
+                'Jenis Kelamin', 'No HP', 'Masa Berlaku (YYYY-MM-DD)'
+            ];
+
+            const sampleRows = [
+                ['0081234567', 'Ahmad Fauzan', 'XI IPA 1', 'Laki-laki', '081234567890', defaultValid],
+                ['0087654321', 'Siti Aminah', 'X.3', 'Perempuan', '082345678901', defaultValid],
+                ['198504122010011005', 'Drs. H. Hendra Saputra', 'Guru', 'Laki-laki', '081376543210', defaultValid]
+            ];
+
+            const wb = XLSX.utils.book_new();
+            const wsData = XLSX.utils.aoa_to_sheet([headers, ...sampleRows]);
+
+            // Paksa kolom teks (ID/NISN, No HP, Masa Berlaku) bertipe String agar angka 0 di depan aman
+            const textCols = [0, 4, 5];
+            for (let r = 1; r <= sampleRows.length; r++) {
+                textCols.forEach(c => {
+                    const ref = XLSX.utils.encode_cell({ r, c });
+                    if (wsData[ref]) {
+                        wsData[ref].t = 's';
+                        wsData[ref].v = String(wsData[ref].v);
+                    }
+                });
+            }
+
+            wsData['!cols'] = [
+                { wch: 22 }, { wch: 30 }, { wch: 18 },
+                { wch: 16 }, { wch: 18 }, { wch: 26 }
+            ];
+
+            XLSX.utils.book_append_sheet(wb, wsData, 'Data Anggota');
+
+            const guideRows = [
+                ['PANDUAN PENGISIAN TEMPLATE EXCEL ANGGOTA - SIMPUSAKA SMAN 2 KAMPAR'],
+                [''],
+                ['Nama Kolom', 'Wajib?', 'Keterangan & Contoh Pengisian'],
+                ['ID Anggota / NISN', 'WAJIB', 'Nomor NISN siswa atau NIP/ID unik anggota (Contoh: 0081234567). Angka 0 di depan tetap aman.'],
+                ['Nama Lengkap', 'WAJIB', 'Nama lengkap siswa atau guru sesuai data sekolah.'],
+                ['Kelas / Jabatan', 'Disarankan', 'Kelas siswa atau jabatan (Contoh: X.1, XI IPA 2, XII IPS 1, atau Guru). Default: Siswa.'],
+                ['Jenis Kelamin', 'Opsional', 'Isi dengan: Laki-laki atau Perempuan (singkatan L atau P juga otomatis dikenali).'],
+                ['No HP', 'Opsional', 'Nomor HP / WhatsApp aktif (Contoh: 081234567890).'],
+                ['Masa Berlaku (YYYY-MM-DD)', 'Opsional', 'Format Tahun-Bulan-Tanggal (Contoh: ' + defaultValid + '). Jika dikosongkan otomatis terisi +3 tahun dari hari ini.']
+            ];
+            const wsGuide = XLSX.utils.aoa_to_sheet(guideRows);
+            wsGuide['!cols'] = [{ wch: 28 }, { wch: 14 }, { wch: 78 }];
+            XLSX.utils.book_append_sheet(wb, wsGuide, 'Panduan Pengisian');
+
+            XLSX.writeFile(wb, 'template-anggota-simpusaka.xlsx');
+            showToast('Template Excel (template-anggota-simpusaka.xlsx) berhasil diunduh!', 'success');
         }
 
         function exportMembersCSV() {
+            if (db.members.length === 0) {
+                showToast('Belum ada data anggota untuk diekspor.', 'error');
+                return;
+            }
             const header = 'ID Anggota / NISN,Nama Lengkap,Kelas / Jabatan,Jenis Kelamin,No HP,Masa Berlaku';
             const rows = db.members.map(m =>
                 [m.code, m.name, m.unit, m.gender, m.phone, m.validUntil]
                     .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
             );
             downloadCSVFile('anggota-simpusaka-' + getTodayISO() + '.csv', header + '\n' + rows.join('\n'));
+            showToast('Data CSV anggota (' + db.members.length + ' anggota) berhasil diekspor.', 'success');
         }
 
-        function importMembersCSV(event) {
+        function exportMembersExcel(onlySelected = false) {
+            const targetMembers = onlySelected
+                ? db.members.filter(m => selectedMemberIds.has(m.id))
+                : db.members;
+
+            if (targetMembers.length === 0) {
+                showToast(onlySelected ? 'Centang minimal 1 anggota pada tabel terlebih dahulu.' : 'Belum ada data anggota untuk diekspor.', 'error');
+                return;
+            }
+
+            if (typeof XLSX === 'undefined') {
+                showToast('Pustaka Excel sedang offline, mengekspor dalam format CSV...', 'error');
+                exportMembersCSV();
+                return;
+            }
+
+            const headers = [
+                'ID Anggota / NISN', 'Nama Lengkap', 'Kelas / Jabatan',
+                'Jenis Kelamin', 'No HP', 'Masa Berlaku (YYYY-MM-DD)', 'Status PIN Portal'
+            ];
+
+            const rows = targetMembers.map(m => [
+                String(m.code || ''),
+                String(m.name || ''),
+                String(m.unit || ''),
+                String(m.gender || 'Laki-laki'),
+                String(m.phone || ''),
+                String(m.validUntil || ''),
+                m.pinHash ? 'Sudah Diatur' : 'Default (6 Digit Akhir)'
+            ]);
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+
+            // Paksa kolom teks (ID/NISN, No HP, Masa Berlaku) bertipe String agar angka 0 di depan tidak terpotong
+            const textCols = [0, 4, 5];
+            for (let r = 1; r <= rows.length; r++) {
+                textCols.forEach(c => {
+                    const ref = XLSX.utils.encode_cell({ r, c });
+                    if (ws[ref]) {
+                        ws[ref].t = 's';
+                        ws[ref].v = String(ws[ref].v);
+                    }
+                });
+            }
+
+            ws['!cols'] = [
+                { wch: 22 }, { wch: 30 }, { wch: 18 },
+                { wch: 16 }, { wch: 18 }, { wch: 26 }, { wch: 24 }
+            ];
+
+            XLSX.utils.book_append_sheet(wb, ws, 'Data Anggota');
+            const prefix = onlySelected ? 'anggota-terpilih-simpusaka-' : 'anggota-simpusaka-';
+            XLSX.writeFile(wb, prefix + getTodayISO() + '.xlsx');
+            showToast('Berhasil mengekspor ' + targetMembers.length + ' data anggota ke file Excel (.xlsx)!', 'success');
+        }
+
+        function normalizeMemberGender(rawGender) {
+            const g = String(rawGender ?? '').trim().toLowerCase();
+            if (!g) return 'Laki-laki';
+            if (g === 'p' || g.startsWith('perempuan') || g.startsWith('wanita') || g === 'f') {
+                return 'Perempuan';
+            }
+            return 'Laki-laki';
+        }
+
+        function normalizeMemberDate(rawDate, fallbackISO) {
+            const str = String(rawDate ?? '').trim();
+            if (!str) return fallbackISO;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+
+            // Format DD/MM/YYYY atau DD-MM-YYYY
+            const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (dmyMatch) {
+                const p1 = parseInt(dmyMatch[1], 10);
+                const p2 = parseInt(dmyMatch[2], 10);
+                const yyyy = dmyMatch[3];
+                const dd = String(p1 > 12 ? p1 : p1).padStart(2, '0');
+                const mm = String(p1 > 12 ? p2 : p2).padStart(2, '0');
+                if (parseInt(mm, 10) >= 1 && parseInt(mm, 10) <= 12 && parseInt(dd, 10) >= 1 && parseInt(dd, 10) <= 31) {
+                    return yyyy + '-' + mm + '-' + dd;
+                }
+            }
+
+            // Format M/D/YY dari SheetJS
+            const mdyShort = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
+            if (mdyShort) {
+                const mm = String(parseInt(mdyShort[1], 10)).padStart(2, '0');
+                const dd = String(parseInt(mdyShort[2], 10)).padStart(2, '0');
+                const yyyy = '20' + mdyShort[3];
+                return yyyy + '-' + mm + '-' + dd;
+            }
+
+            return fallbackISO;
+        }
+
+        function normalizeMemberColumnIndexMap(headerRow) {
+            const norm = headerRow.map(h => String(h || '').toLowerCase().trim());
+            const findCol = (keywords, fallbackIdx) => {
+                const idx = norm.findIndex(h => keywords.some(k => h === k || h.includes(k)));
+                return idx !== -1 ? idx : fallbackIdx;
+            };
+            const looksLikeHeader = norm.some(h =>
+                h.includes('nisn') || h.includes('id anggota') || h.includes('kode') ||
+                h.includes('nama') || h.includes('kelas') || h.includes('jabatan')
+            );
+            if (!looksLikeHeader) {
+                return {
+                    hasHeader: false,
+                    code: 0, name: 1, unit: 2, gender: 3, phone: 4, validUntil: 5
+                };
+            }
+            return {
+                hasHeader: true,
+                code: findCol(['id anggota', 'nisn', 'nip', 'kode anggota', 'kode'], 0),
+                name: findCol(['nama lengkap', 'nama siswa', 'nama anggota', 'nama'], 1),
+                unit: findCol(['kelas / jabatan', 'kelas/jabatan', 'kelas', 'jabatan', 'unit'], 2),
+                gender: findCol(['jenis kelamin', 'kelamin', 'jk', 'gender'], 3),
+                phone: findCol(['no hp', 'no. hp', 'hp', 'telepon', 'whatsapp', 'wa', 'phone'], 4),
+                validUntil: findCol(['masa berlaku', 'berlaku', 'valid'], 5)
+            };
+        }
+
+        function parseRawMemberRows(rows2D) {
+            const nonEmpty = rows2D.filter(r => Array.isArray(r) && r.some(cell => String(cell ?? '').trim() !== ''));
+            if (nonEmpty.length === 0) return [];
+
+            const colMap = normalizeMemberColumnIndexMap(nonEmpty[0]);
+            const startRow = colMap.hasHeader ? 1 : 0;
+            const defaultValid = addDaysISO(getTodayISO(), 1095);
+            const parsed = [];
+            const seenInFile = new Set();
+
+            for (let i = startRow; i < nonEmpty.length; i++) {
+                const cols = nonEmpty[i];
+                const code = String(cols[colMap.code] ?? '').trim();
+                const name = String(cols[colMap.name] ?? '').trim();
+                if (!code || !name) continue;
+
+                const lowerCode = code.toLowerCase();
+                if (seenInFile.has(lowerCode)) continue;
+                seenInFile.add(lowerCode);
+
+                parsed.push({
+                    code: code,
+                    name: name,
+                    unit: String(cols[colMap.unit] ?? '').trim() || 'Siswa',
+                    gender: normalizeMemberGender(cols[colMap.gender]),
+                    phone: String(cols[colMap.phone] ?? '').trim(),
+                    validUntil: normalizeMemberDate(cols[colMap.validUntil], defaultValid)
+                });
+            }
+            return parsed;
+        }
+
+        function handleMembersFileImport(event) {
             const file = event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const lines = e.target.result.split(/\r?\n/).filter(l => l.trim() !== '');
-                let imported = 0;
-                const defaultValid = addDaysISO(getTodayISO(), 1095);
-                for (let i = 1; i < lines.length; i++) {
-                    const cols = parseCSVLine(lines[i]);
-                    if (cols.length < 3 || !cols[0] || !cols[1]) continue;
-                    const code = String(cols[0]).trim();
-                    if (db.members.some(m => String(m.code).toLowerCase() === code.toLowerCase())) continue;
 
+            const fileName = file.name || 'data-anggota';
+            const isCSV = fileName.toLowerCase().endsWith('.csv');
+
+            const processParsedRows = (rows2D) => {
+                const parsedList = parseRawMemberRows(rows2D);
+                event.target.value = '';
+                if (parsedList.length === 0) {
+                    showToast('Tidak ada baris anggota valid yang ditemukan. Pastikan kolom ID Anggota / NISN & Nama Lengkap terisi.', 'error');
+                    return;
+                }
+                openMembersImportModal(fileName, parsedList);
+            };
+
+            if (isCSV) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim() !== '');
+                    const rows2D = lines.map(line => parseCSVLine(line));
+                    processParsedRows(rows2D);
+                };
+                reader.readAsText(file);
+            } else {
+                if (typeof XLSX === 'undefined') {
+                    event.target.value = '';
+                    showToast('Pustaka pembaca Excel belum termuat (periksa koneksi internet) atau gunakan format .CSV.', 'error');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array', raw: false });
+                        const firstSheetName = workbook.SheetNames[0];
+                        const worksheet = workbook.Sheets[firstSheetName];
+                        const rows2D = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+                        processParsedRows(rows2D);
+                    } catch (err) {
+                        event.target.value = '';
+                        showToast('File Excel tidak dapat dibaca. Pastikan format .xlsx / .xls valid.', 'error');
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            }
+        }
+
+        function openMembersImportModal(fileName, parsedList) {
+            pendingImportedMembers = parsedList;
+            const existingCodes = new Set(db.members.map(m => String(m.code).trim().toLowerCase()));
+            let newCount = 0;
+            let dupCount = 0;
+
+            parsedList.forEach(item => {
+                if (existingCodes.has(item.code.toLowerCase())) dupCount++;
+                else newCount++;
+            });
+
+            document.getElementById('import-members-filename').textContent = 'File: ' + fileName;
+            document.getElementById('import-member-stat-total').textContent = parsedList.length;
+            document.getElementById('import-member-stat-new').textContent = newCount;
+            document.getElementById('import-member-stat-dup').textContent = dupCount;
+
+            const previewBody = document.getElementById('import-members-preview-body');
+            previewBody.innerHTML = parsedList.slice(0, 5).map(item => {
+                const isDup = existingCodes.has(item.code.toLowerCase());
+                const badge = isDup
+                    ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Sudah Ada</span>'
+                    : '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Baru</span>';
+                return '<tr>' +
+                    '<td class="py-2 px-2.5 font-mono font-bold text-slate-800">' + escapeHTML(item.code) + '</td>' +
+                    '<td class="py-2 px-2.5 font-semibold text-slate-800 max-w-[180px] truncate">' + escapeHTML(item.name) + '</td>' +
+                    '<td class="py-2 px-2.5 text-slate-600">' + escapeHTML(item.unit) + '</td>' +
+                    '<td class="py-2 px-2.5 text-slate-600">' + (item.gender === 'Perempuan' ? 'P' : 'L') + '</td>' +
+                    '<td class="py-2 px-2.5 font-mono text-slate-600">' + escapeHTML(item.phone || '-') + '</td>' +
+                    '<td class="py-2 px-2.5 text-slate-600">' + escapeHTML(item.validUntil) + '</td>' +
+                    '<td class="py-2 px-2.5">' + badge + '</td>' +
+                '</tr>';
+            }).join('');
+
+            const modal = document.getElementById('import-members-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMembersImportModal() {
+            const modal = document.getElementById('import-members-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            pendingImportedMembers = [];
+        }
+
+        function confirmMembersImport() {
+            if (!pendingImportedMembers || pendingImportedMembers.length === 0) {
+                closeMembersImportModal();
+                return;
+            }
+
+            const modeEl = document.querySelector('input[name="import-members-mode"]:checked');
+            const mode = modeEl ? modeEl.value : 'skip';
+
+            let added = 0;
+            let updated = 0;
+            let skipped = 0;
+
+            pendingImportedMembers.forEach(item => {
+                const idx = db.members.findIndex(m => String(m.code).trim().toLowerCase() === item.code.toLowerCase());
+                if (idx !== -1) {
+                    if (mode === 'update') {
+                        db.members[idx] = {
+                            ...db.members[idx],
+                            code: item.code,
+                            name: item.name,
+                            unit: item.unit,
+                            gender: item.gender,
+                            phone: item.phone || db.members[idx].phone || '',
+                            validUntil: item.validUntil || db.members[idx].validUntil
+                        };
+                        updated++;
+                    } else {
+                        skipped++;
+                    }
+                } else {
                     db.members.push({
                         id: generateUID(),
-                        code,
-                        name: cols[1],
-                        unit: cols[2] || 'Siswa',
-                        gender: cols[3] || 'Laki-laki',
-                        phone: cols[4] || '',
-                        validUntil: cols[5] || defaultValid,
+                        code: item.code,
+                        name: item.name,
+                        unit: item.unit,
+                        gender: item.gender,
+                        phone: item.phone,
+                        validUntil: item.validUntil,
                         pinHash: '',
                         photo: ''
                     });
-                    imported++;
+                    added++;
                 }
-                event.target.value = '';
-                saveDB(true, true);
-                if (imported > 0) scheduleAutoSyncToCloud(400);
-                showToast('Berhasil mengimpor ' + imported + ' anggota baru & menyinkronkan ke Google Sheets.', 'success');
-            };
-            reader.readAsText(file);
+            });
+
+            closeMembersImportModal();
+            saveDB(true, true);
+            if (added > 0 || updated > 0) {
+                scheduleAutoSyncToCloud(400);
+            }
+
+            const parts = [];
+            if (added > 0) parts.push(added + ' anggota baru ditambahkan');
+            if (updated > 0) parts.push(updated + ' anggota diperbarui');
+            if (skipped > 0) parts.push(skipped + ' ID duplikat dilewati');
+            showToast('Impor selesai: ' + (parts.join(', ') || 'tidak ada perubahan') + '.', 'success');
+        }
+
+        function importMembersCSV(event) {
+            handleMembersFileImport(event);
         }
 
         function exportLoansCSV() {
